@@ -2,7 +2,7 @@
    Each player sees their own part; everyone can play the melody and download it as MIDI. */
 {
 const PLAYER = document.body.dataset.player;
-const WHO = (document.querySelector('h1')?.textContent || '').replace(/\s+/, ', ').trim();
+const WHO = [document.querySelector('h1')?.textContent, document.querySelector('.inst')?.textContent].filter(Boolean).join(', ').trim();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chordName = c => c.replace(/^([A-G])b/, '$1♭').replace(/^([A-G])#/, '$1♯');
 
