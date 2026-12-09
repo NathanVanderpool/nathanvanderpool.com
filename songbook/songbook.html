@@ -88,6 +88,13 @@
     .song { padding: 22px; }
     .song h3 { font-size: 36px; }
   }
+  /* Seasonal option: the xmas edition lives in its own folder */
+  .edition-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 0 0 28px;
+    padding: 22px 28px; border-radius: 12px; background: var(--rust-ink); color: var(--kraft-light); }
+  .edition-pick h2 { margin: 0; font-size: 30px; line-height: 1; }
+  .edition-pick p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; max-width: 34rem; }
+  .edition-pick .open { background: var(--kraft-light); color: var(--ink); }
+  .edition-pick .open:hover, .edition-pick .open:focus-visible { background: var(--kraft); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -109,6 +116,13 @@
 </section>
 
 <main class="wrap" aria-labelledby="songs-h">
+  <section class="edition-pick" aria-labelledby="xmas-h">
+    <div>
+      <h2 id="xmas-h" class="display">Xmas edition</h2>
+      <p>Five songs for the Christmas evening, in the order we sing them: There Is Love, Stille Nacht, Hört der Engel, This Little Light, and O du fröhliche.</p>
+    </div>
+    <a class="open" href="../xmas/index.html">Open the xmas edition <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+  </section>
   <h2 id="songs-h" class="display">The songs</h2>
   <div class="songs">
     <!-- Songs in alphabetical order. To add one, copy an <article> and keep the order. -->
