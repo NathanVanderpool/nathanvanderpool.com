@@ -68,8 +68,8 @@ function part(s) {
 function practice(s) {
   const own = PLAYER === 'kathrin' ? s.abc.flute : s.abc.lead;
   let h = '<div class="practice">';
-  h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin' });
-  if (PLAYER === 'gal' && s.harmony) s.harmony.forEach(x => { h += player(x.abc, 'Play the ' + x.name.toLowerCase()); });
+  /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
+  if (!s.recording) h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin' });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
   const links = [...s.listen.map(l => ['▶ ' + l.label, l.href]), ...s.sheet.map(l => ['Sheet music: ' + l.label, l.href])];
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
