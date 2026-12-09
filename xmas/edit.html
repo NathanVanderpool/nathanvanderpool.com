@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit the melodies | Secret Songbook (xmas edition)</title>
+<link rel="stylesheet" href="../songbook/assets/fonts.css">
+<link rel="icon" href="../songbook/assets/icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/abcjs-audio.css">
+<link rel="stylesheet" href="assets/pack.css">
+<style>
+  .ed { max-width: 1100px; margin: 0 auto; padding: 8px 20px 30px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  @media (max-width: 860px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+  .panel { background: var(--paper); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+  label { font-weight: 700; }
+  select, textarea { font: inherit; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); }
+  select { min-height: 44px; padding: 0 10px; font-size: 16px; }
+  textarea { font: 15px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; min-height: 380px; resize: vertical; white-space: pre; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .warn { margin: 0; padding: 8px 12px; border-radius: 6px; background: #f6d9c9; color: var(--rust-ink); font-size: 14px; }
+  .ok { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .steps { margin: 0; padding-left: 1.3em; }
+  .steps li { margin: 4px 0; }
+  .changed { font-size: 14px; color: var(--rust-ink); font-weight: 700; }
+  .btn.small { min-height: 40px; font-size: 17px; padding: 0 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="index.html"><img src="../songbook/assets/scc-logo.jpg" alt="" width="56" height="56"><span>Secret Songbook <b>xmas edition</b></span></a>
+  <h1>Edit the melodies</h1>
+  <p class="blurb">Change a melody here and you'll see and hear it right away. Nothing goes live until you paste the file into GitHub.</p>
+</header>
+<div class="ed">
+  <div class="panel">
+    <label for="pick">Song and part</label>
+    <select id="pick"></select>
+    <label for="src">The notes, in ABC notation</label>
+    <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row">
+      <button class="btn ghost small" type="button" id="reset">Undo my changes to this part</button>
+      <span class="changed" id="changed"></span>
+    </div>
+    <details>
+      <summary><b>How ABC works</b></summary>
+      <ul class="steps">
+        <li><code>C D E F G A B</code> is the octave from middle C, <code>c d e f g a b</code> the octave above. Add <code>'</code> to go higher and <code>,</code> to go lower.</li>
+        <li>With <code>L:1/16</code>, the number after a note is its length in sixteenths: <code>F4</code> a quarter, <code>F8</code> a half, <code>F2</code> an eighth, <code>F6</code> a dotted quarter.</li>
+        <li><code>z4</code> is a quarter rest. A <code>-</code> after a note ties it to the next one. <code>|</code> is a bar line.</li>
+        <li><code>"F7"</code> before a note puts that chord above it.</li>
+        <li>The <code>w:</code> line under a line of music holds its words: one syllable per note, <code>-</code> between syllables, <code>_</code> to hold a syllable over another note.</li>
+        <li>The key comes from <code>K:</code>, so the flats or sharps of the key are already on the notes.</li>
+      </ul>
+    </details>
+  </div>
+  <div class="panel">
+    <div id="ctl"></div>
+    <div class="staff" id="view"></div>
+    <p class="ok" id="status"></p>
+    <h2 style="font-size:26px;margin:6px 0 0">Saving your changes</h2>
+    <ol class="steps">
+      <li>Press <b>Copy the melody file</b>. It copies the whole file with all your changes in it.</li>
+      <li>Open the file on GitHub, click into the text, select all, and paste over it.</li>
+      <li>Press <b>Commit changes</b>. The pages update about a minute later.</li>
+      <li>The printable PDFs don't update by themselves. Ask Claude to rebuild them.</li>
+    </ol>
+    <div class="row">
+      <button class="btn small" type="button" id="copy">Copy the melody file</button>
+      <a class="btn ghost small" href="https://github.com/NathanVanderpool/nathanvanderpool.com/edit/main/xmas/melodies.js" target="_blank" rel="noopener">Open it on GitHub</a>
+    </div>
+    <p class="ok" id="copied" aria-live="polite"></p>
+  </div>
+</div>
+<script src="assets/abcjs-basic-min.js"></script>
+<script src="melodies.js"></script>
+<script src="songs.js"></script>
+<script>
+{
+const NAMES = { melody: 'Melody', high: 'High harmony', low: 'Low harmony' };
+const ORIGINAL = JSON.parse(JSON.stringify(MELODIES));
+let edits = {};
+try { edits = JSON.parse(localStorage.getItem('xmas-melody-edits') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('xmas-melody-edits', JSON.stringify(edits)); } catch (e) {} };
+const pick = document.getElementById('pick'), src = document.getElementById('src');
+const opts = [];
+SONGS.forEach(s => Object.keys(MELODIES[s.slug] || {}).filter(k => typeof MELODIES[s.slug][k] === 'string')
+  .forEach(k => opts.push({ id: s.slug + '/' + k, slug: s.slug, part: k, label: s.title + (k === 'melody' ? '' : ' — ' + NAMES[k]) })));
+pick.innerHTML = opts.map(o => `<option value="${o.id}">${o.label.replace(/</g, '&lt;')}</option>`).join('');
+const cur = () => opts.find(o => o.id === pick.value);
+const textOf = o => (edits[o.id] ?? MELODIES[o.slug][o.part]).trim();
+
+let synth = null;
+function draw() {
+  const o = cur(), abc = src.value;
+  const vis = ABCJS.renderAbc('view', abc, { responsive: 'resize', add_classes: true,
+    format: { gchordfont: 'Atkinson Hyperlegible 13 bold', vocalfont: 'Atkinson Hyperlegible 13' } })[0];
+  const w = vis?.warnings || [];
+  document.getElementById('status').innerHTML = w.length
+    ? `<span class="warn">Something doesn't read right: ${w.slice(0, 3).join(' · ')}</span>` : 'Reads fine.';
+  if (ABCJS.synth.supportsAudio()) {
+    if (!synth) { synth = new ABCJS.synth.SynthController(); synth.load('#ctl', null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true }); }
+    synth.setTune(vis, false, { chordsOff: true }).catch(() => {});
+  }
+  const changed = Object.keys(edits).length;
+  document.getElementById('changed').textContent = changed ? `${changed} part${changed > 1 ? 's' : ''} changed` : '';
+}
+let t = 0;
+src.addEventListener('input', () => {
+  const o = cur();
+  if (src.value.trim() === ORIGINAL[o.slug][o.part].trim()) delete edits[o.id]; else edits[o.id] = src.value;
+  save(); clearTimeout(t); t = setTimeout(draw, 300);
+});
+pick.addEventListener('change', () => { src.value = textOf(cur()); draw(); });
+document.getElementById('reset').onclick = () => { const o = cur(); delete edits[o.id]; save(); src.value = textOf(o); draw(); };
+
+/* Build the whole melodies.js with the changes, keeping its notes and comments */
+document.getElementById('copy').onclick = async () => {
+  const msg = document.getElementById('copied');
+  try {
+    let file = await (await fetch('melodies.js', { cache: 'no-store' })).text();
+    for (const [id, abc] of Object.entries(edits)) {
+      const [slug, part] = id.split('/');
+      const a = file.indexOf(`'${slug}': {`), b = file.indexOf('\n  },', a);
+      const block = file.slice(a, b).replace(new RegExp(`(\\n    ${part}: \`)[\\s\\S]*?(\`)`), (m, p1, p2) => p1 + '\n' + abc.trim().replace(/`/g, "'") + '\n' + p2);
+      file = file.slice(0, a) + block + file.slice(b);
+    }
+    await navigator.clipboard.writeText(file);
+    msg.textContent = Object.keys(edits).length ? 'Copied, with your changes. Now paste it into GitHub.' : 'Copied. You haven’t changed anything yet.';
+  } catch (e) { msg.textContent = 'Copying didn’t work in this browser. Try Chrome or Firefox on a computer.'; }
+};
+src.value = textOf(opts[0]); draw();
+}
+</script>
+</body>
+</html>

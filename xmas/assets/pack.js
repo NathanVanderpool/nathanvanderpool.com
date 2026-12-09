@@ -38,9 +38,11 @@ const formLine = s => `<p class="form"><b>Order:</b> ${s.sections.map(x => esc(x
 /* sheet music + a player for it */
 let n = 0;
 const tunes = [];
-function staff(abc, label, opts = {}, abc2) {
+const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
+const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
+function staff(abc, label, opts = {}) {
   const id = 'st' + (++n);
-  tunes.push({ id, abc, abc2, opts });
+  tunes.push({ id, abc, opts });
   return `${label ? `<p class="staff-label">${label}</p>` : ''}<div class="staff" id="${id}"></div>`;
 }
 function player(abc, label, opts = {}) {
@@ -54,25 +56,27 @@ function part(s) {
   const verseCount = s.sections.filter(x => x.part === 'A').length;
   if (PLAYER === 'nathan') return chordSheet(s);
   if (PLAYER === 'gal') {
-    const harm = s.harmony ? s.harmony.map(h => staff(h.abc, `${esc(h.name)}`, { sound: 'harm' }, h.abc2)).join('') : '';
+    const harm = s.harmony ? s.harmony.map(h => staff(tune(s, h.part), `${esc(h.name)}`)).join('') : '';
     return (harm ? `<p class="staff-label">Harmony lines. Pick the one that sits best for you.</p>${harm}` : '') + chordSheet(s);
   }
   if (PLAYER === 'kathrin') {
-    return formLine(s) + staff(s.abc.flute, s.abc.flute8va ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody', { flute: true }, s.abc.flute2);
+    const up = !!MELODIES[s.slug]?.fluteOctaveUp;
+    return formLine(s) + staff(noWords(tune(s)), up ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody', { flute: true, up });
   }
   if (PLAYER === 'andre') {
-    return formLine(s) + staff(s.abc.lead, 'Melody, chords and words', {}, s.abc.lead2) + versesText(s, s.versesBelow ? 0 : 1);
+    return formLine(s) + staff(tune(s), 'Melody, chords and words') + versesText(s, s.versesBelow ? 0 : 1);
   }
   return chordSheet(s);
 }
 
 function practice(s) {
-  const own = PLAYER === 'kathrin' ? s.abc.flute : s.abc.lead;
+  const up = PLAYER === 'kathrin' && !!MELODIES[s.slug]?.fluteOctaveUp;
+  const own = PLAYER === 'kathrin' ? noWords(tune(s)) : tune(s);
   let h = '<div class="practice">';
   /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
-  if (!s.recording) h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin' });
+  if (!s.recording) h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin', up });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
-  const links = [...s.listen.map(l => ['▶ ' + l.label, l.href]), ...s.sheet.map(l => ['Sheet music: ' + l.label, l.href])];
+  const links = s.listen.map(l => ['▶ Listen: ' + l.label, l.href]);
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
   return h + '</div>';
 }
@@ -95,19 +99,20 @@ const PROGRAM = { flute: 73, piano: 0 };
 for (const t of tunes) {
   const el = document.getElementById(t.id);
   /* phones get two bars a line at full size; wider screens and print keep the four-bar lines */
-  const w = (el.closest('.part, .practice') || el).clientWidth, narrow = w && w < 620 && t.abc2 && !matchMedia('print').matches;
-  const src = narrow ? t.abc2 : t.abc;
-  const abc = t.opts.flute ? src.replace(/\nK:/, '\n%%MIDI program 73\nK:') : src;
+  const w = (el.closest('.part, .practice') || el).clientWidth, narrow = w && w < 620 && !t.opts.hidden && !matchMedia('print').matches;
+  const abc = t.opts.flute ? t.abc.replace(/\nK:/, '\n%%MIDI program 73\nK:') : t.abc;
   const opts = { add_classes: true, paddingtop: 6, paddingbottom: 6, paddingleft: 6, paddingright: 6,
     format: { gchordfont: 'Atkinson Hyperlegible 13 bold', vocalfont: 'Atkinson Hyperlegible 13', annotationfont: 'Atkinson Hyperlegible 12' } };
-  if (narrow) { opts.scale = 0.82; opts.staffwidth = Math.round((w - 84) / 0.82); } else opts.responsive = 'resize';
+  if (t.opts.up) opts.visualTranspose = 12;
+  if (narrow) Object.assign(opts, { scale: 0.82, staffwidth: Math.round((w - 84) / 0.82), wrap: { minSpacing: 1.8, maxSpacing: 2.7, preferredMeasuresPerLine: 2 } });
+  else opts.responsive = 'resize';
   const vis = ABCJS.renderAbc(t.id, abc, opts)[0];
   if (!t.opts.hidden) continue;
   const ctl = document.getElementById(t.id + '-ctl');
   if (ABCJS.synth.supportsAudio()) {
     const sc = new ABCJS.synth.SynthController();
     sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
-    sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true }).catch(() => {});
+    sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }).catch(() => {});
   } else ctl.textContent = 'This browser can’t play the melody. Use the MIDI file instead.';
   try {
     const midi = ABCJS.synth.getMidiFile(abc, { midiOutputType: 'encoded', chordsOff: true });

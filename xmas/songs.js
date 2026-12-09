@@ -1,4 +1,4 @@
-/* Secret Songbook (xmas edition): every song, in the order we sing them. Built by build_pack.py. */
+/* Secret Songbook (xmas edition): every song, in the order we sing them. The melodies themselves are in melodies.js. */
 window.SONGS = [
  {
   "slug": "there-is-love",
@@ -9,7 +9,6 @@ window.SONGS = [
   "credit": "An Agapic Chant, made with Caro and Vivian. From the Chantbook.",
   "note": "Sung round and round. Most people sing the melody; the two harmonies sit above and below it.",
   "listen": [],
-  "sheet": [],
   "recording": "assets/there-is-love.mp3",
   "sections": [
    {
@@ -21,24 +20,15 @@ window.SONGS = [
     ]
    }
   ],
-  "abc": {
-   "lead": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"F6 z2 F6 z2 | \"Bb\"F8 z8 | \"F\"C6 z2 F6 z2 | \"Bb\"D C B,12 z2 |]\nw: There is love You are loved _ _\n",
-   "flute": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"f6 z2 f6 z2 | \"Bb\"f8 z8 | \"F\"c6 z2 f6 z2 | \"Bb\"d c B12 z2 |]\n",
-   "lead2": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"F6 z2 F6 z2 | \"Bb\"F8 z8 |\nw: There is love\n\"F\"C6 z2 F6 z2 | \"Bb\"D C B,12 z2 |]\nw: You are loved _ _\n",
-   "flute2": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"f6 z2 f6 z2 | \"Bb\"f8 z8 |\n\"F\"c6 z2 f6 z2 | \"Bb\"d c B12 z2 |]\n",
-   "flute8va": true
-  },
   "versesBelow": false,
   "harmony": [
    {
-    "name": "High harmony",
-    "abc": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"A6 z2 A6 z2 | \"Bb\"A3 B5 z8 | \"F\"A6 z2 A6 z2 | \"Bb\"A3 B11 z2 |]\nw: There is love _ You are loved _\n",
-    "abc2": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"A6 z2 A6 z2 | \"Bb\"A3 B5 z8 |\nw: There is love _\n\"F\"A6 z2 A6 z2 | \"Bb\"A3 B11 z2 |]\nw: You are loved _\n"
+    "part": "high",
+    "name": "High harmony"
    },
    {
-    "name": "Low harmony",
-    "abc": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"C6 z2 C6 z2 | \"Bb\"C3 D5 z8 | \"F\"F6 z2 C6 z2 | \"Bb\"D2 E F9 D2 z2 |]\nw: There is love _ You are loved _ _ _\n",
-    "abc2": "X:1\nM:4/4\nL:1/16\nQ:1/4=70\nK:F\n\"F\"C6 z2 C6 z2 | \"Bb\"C3 D5 z8 |\nw: There is love _\n\"F\"F6 z2 C6 z2 | \"Bb\"D2 E F9 D2 z2 |]\nw: You are loved _ _ _\n"
+    "part": "low",
+    "name": "Low harmony"
    }
   ]
  },
@@ -54,16 +44,6 @@ window.SONGS = [
    {
     "label": "Thomanerchor Leipzig, Christmas Eve vespers 2022",
     "href": "https://www.youtube.com/watch?v=kHS7ogrBXyo"
-   }
-  ],
-  "sheet": [
-   {
-    "label": "Melody and words, Mutopia (public domain PDF)",
-    "href": "https://www.mutopiaproject.org/ftp/GruberFX/stille_nacht/stille_nacht-a4.pdf"
-   },
-   {
-    "label": "Choir settings, CPDL",
-    "href": "https://www.cpdl.org/wiki/index.php/Silent_night"
    }
   ],
   "recording": null,
@@ -105,13 +85,6 @@ window.SONGS = [
     ]
    }
   ],
-  "abc": {
-   "lead": "X:1\nM:6/8\nL:1/16\nQ:3/8=50\nK:Bb\n\"Bb\"F3 G F2 D6 | F3 G F2 D6 |\nw: Stil- _ le Nacht, hei- li- ge Nacht!\n\"F\"c4 c2 A6 | \"Bb\"B4 B2 F6 |\nw: Al- les schläft, ein- sam wacht\n\"Eb\"G4 G2 B3 A G2 | \"Bb\"F3 G F2 D6 |\nw: nur das trau- te hoch- hei- li- ge Paar.\n\"Eb\"G4 G2 B3 A G2 | \"Bb\"F3 G F2 D6 |\nw: Hol- der Kna- be im lo- cki- gen Haar,\n\"F7\"c4 c2 e3 c A2 | \"Bb\"B6 d4 z2 |\nw: schlaf in himm- li- scher Ruh, _\n\"Bb\"B3 F D2 \"F7\"F3 E C2 | \"Bb\"B,10 z2 |]\nw: schlaf in himm- li- scher _ Ruh.\n",
-   "flute": "X:1\nM:6/8\nL:1/16\nQ:3/8=50\nK:Bb\n\"Bb\"f3 g f2 d6 | f3 g f2 d6 |\n\"F\"c'4 c'2 a6 | \"Bb\"b4 b2 f6 |\n\"Eb\"g4 g2 b3 a g2 | \"Bb\"f3 g f2 d6 |\n\"Eb\"g4 g2 b3 a g2 | \"Bb\"f3 g f2 d6 |\n\"F7\"c'4 c'2 e'3 c' a2 | \"Bb\"b6 d'4 z2 |\n\"Bb\"b3 f d2 \"F7\"f3 e c2 | \"Bb\"B10 z2 |]\n",
-   "lead2": "X:1\nM:6/8\nL:1/16\nQ:3/8=50\nK:Bb\n\"Bb\"F3 G F2 D6 | F3 G F2 D6 |\nw: Stil- _ le Nacht, hei- li- ge Nacht!\n\"F\"c4 c2 A6 | \"Bb\"B4 B2 F6 |\nw: Al- les schläft, ein- sam wacht\n\"Eb\"G4 G2 B3 A G2 | \"Bb\"F3 G F2 D6 |\nw: nur das trau- te hoch- hei- li- ge Paar.\n\"Eb\"G4 G2 B3 A G2 | \"Bb\"F3 G F2 D6 |\nw: Hol- der Kna- be im lo- cki- gen Haar,\n\"F7\"c4 c2 e3 c A2 | \"Bb\"B6 d4 z2 |\nw: schlaf in himm- li- scher Ruh, _\n\"Bb\"B3 F D2 \"F7\"F3 E C2 | \"Bb\"B,10 z2 |]\nw: schlaf in himm- li- scher _ Ruh.\n",
-   "flute2": "X:1\nM:6/8\nL:1/16\nQ:3/8=50\nK:Bb\n\"Bb\"f3 g f2 d6 | f3 g f2 d6 |\n\"F\"c'4 c'2 a6 | \"Bb\"b4 b2 f6 |\n\"Eb\"g4 g2 b3 a g2 | \"Bb\"f3 g f2 d6 |\n\"Eb\"g4 g2 b3 a g2 | \"Bb\"f3 g f2 d6 |\n\"F7\"c'4 c'2 e'3 c' a2 | \"Bb\"b6 d'4 z2 |\n\"Bb\"b3 f d2 \"F7\"f3 e c2 | \"Bb\"B10 z2 |]\n",
-   "flute8va": true
-  },
   "versesBelow": false
  },
  {
@@ -126,16 +99,6 @@ window.SONGS = [
    {
     "label": "Youth chamber choir of the Lutherana Karlsruhe, in German",
     "href": "https://www.youtube.com/watch?v=Sa2OjTMH31M"
-   },
-   {
-    "label": "Piano with the German words on screen, to sing along",
-    "href": "https://www.youtube.com/watch?v=jn4GgDzojqs"
-   }
-  ],
-  "sheet": [
-   {
-    "label": "Melody, words and chords, Hymnary.org (pick “Melody” under Score Settings)",
-    "href": "https://my.hymnary.org/song/132/angels_we_have_heard_on_high"
    }
   ],
   "recording": null,
@@ -201,13 +164,6 @@ window.SONGS = [
     ]
    }
   ],
-  "abc": {
-   "lead": "X:1\nM:4/4\nL:1/16\nQ:1/4=100\nK:F\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 | A4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 | A4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 | \"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\nw: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\nw: in ex- cel- sis De- o!\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 | \"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\nw: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 | \"F\"F16 |]\nw: in ex- cel- sis De- o! _\n",
-   "flute": "X:1\nM:4/4\nL:1/16\nQ:1/4=100\nK:F\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 | A4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 | A4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 | \"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 | \"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 | \"F\"F16 |]\n",
-   "lead2": "X:1\nM:4/4\nL:1/16\nQ:1/4=100\nK:F\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 |\nA4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 |\nA4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 |\nw: Glo- _ _ _ _ _ _ _ _ _\n\"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\nw: _ _ _ _ _ _ ri- a,\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\nw: in ex- cel- sis De- o!\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 |\nw: Glo- _ _ _ _ _ _ _ _ _\n\"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\nw: _ _ _ _ _ _ ri- a,\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\nw: in ex- cel- sis De- o!\n\"F\"F16 |]\nw: _\n",
-   "flute2": "X:1\nM:4/4\nL:1/16\nQ:1/4=100\nK:F\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 |\nA4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"A4 A4 \"Am\"A4 c4 | \"C7\"c6 B2 \"F\"A8 |\nA4 \"C\"G4 \"F\"A4 c4 | \"C7\"A6 G2 \"F\"F8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 |\n\"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\n\"F\"c8 \"D7\"d2 c2 B2 A2 | \"Gm\"B8 \"C7\"c2 B2 A2 G2 |\n\"F\"A8 \"Bb\"B2 A2 G2 F2 | \"C7\"G6 C2 C8 |\n\"F\"F4 \"C\"G4 \"F\"A4 \"Bb\"B4 | \"F\"A8 \"C7\"G8 |\n\"F\"F16 |]\n",
-   "flute8va": false
-  },
   "versesBelow": true
  },
  {
@@ -222,16 +178,6 @@ window.SONGS = [
    {
     "label": "The Freedom Singers, from Sing for Freedom (Smithsonian Folkways)",
     "href": "https://www.youtube.com/watch?v=Au0AFyB-m_8"
-   },
-   {
-    "label": "Sister Rosetta Tharpe, live in Antibes, 1960",
-    "href": "https://www.youtube.com/watch?v=Qj3fpujjFis"
-   }
-  ],
-  "sheet": [
-   {
-    "label": "Melody and words, Hymnary.org (pick “Melody” under Score Settings)",
-    "href": "https://my.hymnary.org/song/363/this-little-light-of-mine"
    }
   ],
   "recording": null,
@@ -293,13 +239,6 @@ window.SONGS = [
     ]
    }
   ],
-  "abc": {
-   "lead": "X:1\nM:4/4\nL:1/16\nQ:1/4=96\nK:G\n\"G\"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | \"G7\"G16 |\nw: This lit- tle light of mine, _ I’m gon- na let it shine, _\n\"C\"E4 E2 E2 G2 A4 G2- | G16 | \"G\"G4 G2 E2 G2 G4 E2 | D16 |\nw: This lit- tle light of mine, _ I’m gon- na let it shine, _\n\"G\"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | G12 \"D7\"G2 G2 |\nw: This lit- tle light of mine, _ I’m gon- na let it shine. _ Let it\n\"G\"G4 z8 G2 G2 | \"C\"G4 z8 \"D7\"G2 G2 | \"G\"G16- | G16 |]\nw: shine, let it shine, let it shine. _\n",
-   "flute": "X:1\nM:4/4\nL:1/16\nQ:1/4=96\nK:G\n\"G\"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | \"G7\"G16 |\n\"C\"E4 E2 E2 G2 A4 G2- | G16 | \"G\"G4 G2 E2 G2 G4 E2 | D16 |\n\"G\"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | G12 \"D7\"G2 G2 |\n\"G\"G4 z8 G2 G2 | \"C\"G4 z8 \"D7\"G2 G2 | \"G\"G16- | G16 |]\n",
-   "lead2": "X:1\nM:4/4\nL:1/16\nQ:1/4=96\nK:G\n\"G\"D4 E2 D2 G2 A4 G2- | G16 |\nw: This lit- tle light of mine, _\nB4 B2 A2 B2 A4 G2- | \"G7\"G16 |\nw: I’m gon- na let it shine, _\n\"C\"E4 E2 E2 G2 A4 G2- | G16 |\nw: This lit- tle light of mine, _\n\"G\"G4 G2 E2 G2 G4 E2 | D16 |\nw: I’m gon- na let it shine, _\n\"G\"D4 E2 D2 G2 A4 G2- | G16 |\nw: This lit- tle light of mine, _\nB4 B2 A2 B2 A4 G2- | G12 \"D7\"G2 G2 |\nw: I’m gon- na let it shine. _ Let it\n\"G\"G4 z8 G2 G2 | \"C\"G4 z8 \"D7\"G2 G2 |\nw: shine, let it shine, let it\n\"G\"G16- | G16 |]\nw: shine. _\n",
-   "flute2": "X:1\nM:4/4\nL:1/16\nQ:1/4=96\nK:G\n\"G\"D4 E2 D2 G2 A4 G2- | G16 |\nB4 B2 A2 B2 A4 G2- | \"G7\"G16 |\n\"C\"E4 E2 E2 G2 A4 G2- | G16 |\n\"G\"G4 G2 E2 G2 G4 E2 | D16 |\n\"G\"D4 E2 D2 G2 A4 G2- | G16 |\nB4 B2 A2 B2 A4 G2- | G12 \"D7\"G2 G2 |\n\"G\"G4 z8 G2 G2 | \"C\"G4 z8 \"D7\"G2 G2 |\n\"G\"G16- | G16 |]\n",
-   "flute8va": false
-  },
   "versesBelow": false
  },
  {
@@ -314,16 +253,6 @@ window.SONGS = [
    {
     "label": "Noémie Sunnen, soprano",
     "href": "https://www.youtube.com/watch?v=oEdxjnpJz14"
-   },
-   {
-    "label": "Sing-along version with the words on screen",
-    "href": "https://www.youtube.com/watch?v=9DYS500k_8k"
-   }
-  ],
-  "sheet": [
-   {
-    "label": "Choir settings and the full text, CPDL",
-    "href": "https://www.cpdl.org/wiki/index.php/O_du_fr%C3%B6hliche"
    }
   ],
   "recording": null,
@@ -359,13 +288,6 @@ window.SONGS = [
     ]
    }
   ],
-  "abc": {
-   "lead": "X:1\nM:4/4\nL:1/16\nQ:1/4=84\nK:D\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 | \"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\nw: O du fröh- li- che, _ o du se- li- ge, _\nA8 \"A\"A8 | \"E\"B8 c4 d4 | \"A\"c8 \"E\"B8 | \"A\"A12 z4 |\nw: gna- den- brin- gen- de Weih- nachts- zeit!\nE6 F2 E4 F4 | \"A7\"G6 A2 G8 | \"D\"F6 G2 F4 G4 | A6 B2 A8 |\nw: Welt _ ging ver- lo- _ ren, Christ _ ist ge- bo- _ ren:\nd4 c4 \"G\"B4 A4 | \"D\"d4 B4 A4 G4 | F8 \"A\"E8 | \"D\"D12 z4 |]\nw: Freu- e, freu- e dich, _ o _ Chris- ten- heit!\n",
-   "flute": "X:1\nM:4/4\nL:1/16\nQ:1/4=84\nK:D\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 | \"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\nA8 \"A\"A8 | \"E\"B8 c4 d4 | \"A\"c8 \"E\"B8 | \"A\"A12 z4 |\nE6 F2 E4 F4 | \"A7\"G6 A2 G8 | \"D\"F6 G2 F4 G4 | A6 B2 A8 |\nd4 c4 \"G\"B4 A4 | \"D\"d4 B4 A4 G4 | F8 \"A\"E8 | \"D\"D12 z4 |]\n",
-   "lead2": "X:1\nM:4/4\nL:1/16\nQ:1/4=84\nK:D\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\nw: O du fröh- li- che, _\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\nw: o du se- li- ge, _\nA8 \"A\"A8 | \"E\"B8 c4 d4 |\nw: gna- den- brin- gen- de\n\"A\"c8 \"E\"B8 | \"A\"A12 z4 |\nw: Weih- nachts- zeit!\nE6 F2 E4 F4 | \"A7\"G6 A2 G8 |\nw: Welt _ ging ver- lo- _ ren,\n\"D\"F6 G2 F4 G4 | A6 B2 A8 |\nw: Christ _ ist ge- bo- _ ren:\nd4 c4 \"G\"B4 A4 | \"D\"d4 B4 A4 G4 |\nw: Freu- e, freu- e dich, _ o _\nF8 \"A\"E8 | \"D\"D12 z4 |]\nw: Chris- ten- heit!\n",
-   "flute2": "X:1\nM:4/4\nL:1/16\nQ:1/4=84\nK:D\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\n\"D\"A8 \"G\"B8 | \"D\"A6 G2 F4 G4 |\nA8 \"A\"A8 | \"E\"B8 c4 d4 |\n\"A\"c8 \"E\"B8 | \"A\"A12 z4 |\nE6 F2 E4 F4 | \"A7\"G6 A2 G8 |\n\"D\"F6 G2 F4 G4 | A6 B2 A8 |\nd4 c4 \"G\"B4 A4 | \"D\"d4 B4 A4 G4 |\nF8 \"A\"E8 | \"D\"D12 z4 |]\n",
-   "flute8va": false
-  },
   "versesBelow": false
  }
 ];
