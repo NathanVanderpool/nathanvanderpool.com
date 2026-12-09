@@ -428,6 +428,8 @@
     .echo { margin: -.5mm 0 1.2mm 4mm; font-size: 9.5pt; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+  .practice { display: block !important; }
+  .multi-part .part-pick { display: flex !important; }
 
   /* xmas edition: links out to recordings and sheet music, for songs without Nathan's recording */
   body.no-rec .listen, body.no-rec .rec-note, body.no-rec .rec-dl { display: none !important; }
@@ -467,12 +469,6 @@
       </dl>
       <p class="source">An Agapic Chant, made with Caro and Vivian. From the <a href="https://chantbook.org/there-is-love.html">Chantbook</a>.</p>
       <p class="print-form" id="printForm"></p>
-      <p class="start" id="startHint">Start here <span aria-hidden="true">⤵</span></p>
-      <div class="role" role="group" aria-label="What you are doing">
-        <span class="role-lead">I am</span>
-        <button class="pick" data-role="sing" aria-pressed="false">singing</button>
-        <button class="pick" data-role="play" aria-pressed="false">playing</button>
-      </div>
       <div class="role inst" role="group" aria-label="Your instrument">
         <button class="pick small" data-inst="guitar" aria-pressed="false">Guitar</button>
         <button class="pick small" data-inst="uke" aria-pressed="false">Ukulele</button>
@@ -640,7 +636,7 @@ const SONG = {
   key: "F", minor: false, beatsPerBar: 4,
   backing: [{"voice": "high", "range": "high harmony"}, {"voice": "low", "range": "low harmony"}],
   recording: {"src": "assets/there-is-love.mp3", "marks": null},
-  parts: {"A": {"cls": "pa", "about": "Two lines over F and B♭, then again from the top. Learning the melody? Pick “Just the melody” under Learn your part."}},
+  parts: {"A": {"cls": "pa", "about": "Two lines over F and B♭, then again from the top. Learning the melody? Under Learn your part, switch off the two harmonies next to “Hear.”"}},
   sections: [{"id": "chant", "part": "A", "caption": "round and round", "starts": [1, 5], "lines": ["[F]There is [Bb]love", "[F]You are [Bb]loved"]}]
 };
 
@@ -1917,7 +1913,7 @@ if (saved?.part && SONG.backing.some(b => b.voice === saved.part)) state.part = 
 if (typeof saved?.zoom === 'number') state.zoom = saved.zoom;
 if (saved?.hidden && typeof saved.hidden === 'object') state.hidden = saved.hidden;
 if ([1, .9, .8, .7, .6].includes(saved?.speed)) { state.speed = saved.speed; document.getElementById('speedPick').value = String(saved.speed); }
-setRole(saved?.role || 'play', false, !!saved);
+setRole('play', false, false);
 if (saved) document.getElementById('startHint').hidden = true;
 if (saved?.inst && saved.role === 'play') setInst(saved.inst, false);
 if (saved?.role === 'play' && saved.readAs === 'capo' && (saved.inst === 'guitar' || saved.inst === 'uke')) {

@@ -469,12 +469,6 @@
       <p class="song-note">Our closing song.</p>
       <div class="outlinks"><h2>Listen</h2><ul><li><a href="https://www.youtube.com/watch?v=oEdxjnpJz14" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Noémie Sunnen, soprano</span></a></li><li><a href="https://www.youtube.com/watch?v=9DYS500k_8k" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Sing-along version with the words on screen</span></a></li></ul><h2>Sheet music</h2><ul><li><a href="https://www.cpdl.org/wiki/index.php/O_du_fr%C3%B6hliche" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg><span>Choir settings and the full text, CPDL</span></a></li></ul></div>
       <p class="print-form" id="printForm"></p>
-      <p class="start" id="startHint">Start here <span aria-hidden="true">⤵</span></p>
-      <div class="role" role="group" aria-label="What you are doing">
-        <span class="role-lead">I am</span>
-        <button class="pick" data-role="sing" aria-pressed="false">singing</button>
-        <button class="pick" data-role="play" aria-pressed="false">playing</button>
-      </div>
       <div class="role inst" role="group" aria-label="Your instrument">
         <button class="pick small" data-inst="guitar" aria-pressed="false">Guitar</button>
         <button class="pick small" data-inst="uke" aria-pressed="false">Ukulele</button>
@@ -1910,7 +1904,7 @@ if (saved?.part && SONG.backing.some(b => b.voice === saved.part)) state.part = 
 if (typeof saved?.zoom === 'number') state.zoom = saved.zoom;
 if (saved?.hidden && typeof saved.hidden === 'object') state.hidden = saved.hidden;
 if ([1, .9, .8, .7, .6].includes(saved?.speed)) { state.speed = saved.speed; document.getElementById('speedPick').value = String(saved.speed); }
-setRole(saved?.role || 'play', false, !!saved);
+setRole('play', false, false);
 if (saved) document.getElementById('startHint').hidden = true;
 if (saved?.inst && saved.role === 'play') setInst(saved.inst, false);
 if (saved?.role === 'play' && saved.readAs === 'capo' && (saved.inst === 'guitar' || saved.inst === 'uke')) {
