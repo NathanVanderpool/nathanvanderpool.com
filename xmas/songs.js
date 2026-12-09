@@ -89,8 +89,8 @@ window.SONGS = [
  },
  {
   "slug": "hoert-der-engel",
-  "title": "Hört, der Engel helle Lieder",
-  "key": "F major",
+  "title": "Angels We Have Heard on High",
+  "key": "D major",
   "time": "4/4",
   "tempo": 100,
   "credit": "Tune: “Gloria,” France, 18th century. English words from Crown of Jesus Music (London, 1862). Public domain.",
@@ -107,60 +107,60 @@ window.SONGS = [
     "caption": "verse 1",
     "part": "A",
     "lines": [
-     "[F]Angels [Am]we have [C7]heard on [F]high,",
-     "Sweet[C]ly [F]singing [C7]o’er the [F]plains,",
-     "[F]And the [Am]mountains [C7]in re[F]ply",
-     "Ech[C]o[F]ing their [C7]joyous [F]strains."
+     "[D]Angels [F#m]we have [A7]heard on [D]high,",
+     "Sweet[A]ly [D]singing [A7]o’er the [D]plains,",
+     "[D]And the [F#m]mountains [A7]in re[D]ply",
+     "Ech[A]o[D]ing their [A7]joyous [D]strains."
     ]
    },
    {
     "caption": "Gloria",
     "part": "B",
     "lines": [
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!",
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!___[F]___"
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!",
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!___[D]___"
     ]
    },
    {
     "caption": "verse 2",
     "part": "A",
     "lines": [
-     "[F]Shepherds, [Am]why this [C7]jubi[F]lee?",
-     "Why [C]your [F]joyous [C7]strains pro[F]long?",
-     "[F]What the [Am]gladsome [C7]tidings [F]be",
-     "Which [C]in[F]spire your [C7]heavenly [F]song?"
+     "[D]Shepherds, [F#m]why this [A7]jubi[D]lee?",
+     "Why [A]your [D]joyous [A7]strains pro[D]long?",
+     "[D]What the [F#m]gladsome [A7]tidings [D]be",
+     "Which [A]in[D]spire your [A7]heavenly [D]song?"
     ]
    },
    {
     "caption": "Gloria",
     "part": "B",
     "lines": [
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!",
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!___[F]___"
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!",
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!___[D]___"
     ]
    },
    {
     "caption": "verse 3",
     "part": "A",
     "lines": [
-     "[F]Come to [Am]Bethle[C7]hem and [F]see",
-     "Him [C]whose [F]birth the [C7]angels [F]sing;",
-     "[F]Come, a[Am]dore on [C7]bended [F]knee",
-     "Christ [C]the [F]Lord, the [C7]newborn [F]King."
+     "[D]Come to [F#m]Bethle[A7]hem and [D]see",
+     "Him [A]whose [D]birth the [A7]angels [D]sing;",
+     "[D]Come, a[F#m]dore on [A7]bended [D]knee",
+     "Christ [A]the [D]Lord, the [A7]newborn [D]King."
     ]
    },
    {
     "caption": "Gloria",
     "part": "B",
     "lines": [
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!",
-     "[F]Glo___[D7]___[Gm]___[C7]___[F]___[Bb]___",
-     "[C7]ri-a, [F]in [C]ex[F]cel[Bb]sis [F]De[C7]o!___[F]___"
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!",
+     "[D]Glo___[B7]___[Em]___[A7]___[D]___[G]___",
+     "[A7]ri-a, [D]in [A]ex[D]cel[G]sis [D]De[A7]o!___[D]___"
     ]
    }
   ],

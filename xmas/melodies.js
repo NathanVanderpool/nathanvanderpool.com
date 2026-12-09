@@ -64,23 +64,23 @@ w: schlaf in himm- li- scher Ruh, _
 w: schlaf in himm- li- scher _ Ruh.
 `,   // Melody
   },
-  'hoert-der-engel': {  // Hört, der Engel helle Lieder
-    fluteOctaveUp: false,   // write it an octave higher on Kathrin's flute part
+  'hoert-der-engel': {  // Angels We Have Heard on High
+    fluteOctaveUp: true,   // write it an octave higher on Kathrin's flute part
     melody: `
 X:1
 M:4/4
 L:1/16
 Q:1/4=100
-K:F
-"F"A4 A4 "Am"A4 c4 | "C7"c6 B2 "F"A8 | A4 "C"G4 "F"A4 c4 | "C7"A6 G2 "F"F8 |
-"F"A4 A4 "Am"A4 c4 | "C7"c6 B2 "F"A8 | A4 "C"G4 "F"A4 c4 | "C7"A6 G2 "F"F8 |
-"F"c8 "D7"d2 c2 B2 A2 | "Gm"B8 "C7"c2 B2 A2 G2 | "F"A8 "Bb"B2 A2 G2 F2 | "C7"G6 C2 C8 |
+K:D
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"F6 E2 "D"D8 |
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"F6 E2 "D"D8 |
+"D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"E6 A,2 A,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
-"F"F4 "C"G4 "F"A4 "Bb"B4 | "F"A8 "C7"G8 |
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
 w: in ex- cel- sis De- o!
-"F"c8 "D7"d2 c2 B2 A2 | "Gm"B8 "C7"c2 B2 A2 G2 | "F"A8 "Bb"B2 A2 G2 F2 | "C7"G6 C2 C8 |
+"D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"E6 A,2 A,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
-"F"F4 "C"G4 "F"A4 "Bb"B4 | "F"A8 "C7"G8 | "F"F16 |]
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 | "D"D16 |]
 w: in ex- cel- sis De- o! _
 `,   // Melody
   },
