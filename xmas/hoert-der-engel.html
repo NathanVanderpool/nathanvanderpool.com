@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hört, der Engel helle Lieder | Secret Songbook (xmas edition)</title>
 <meta name="description" content="Baltic Sea by Secret Chord Collective: words and your part to learn and sing along.">
@@ -615,6 +616,7 @@
   <footer>The Secret Songbook (xmas edition) is made by Secret Chord Collective.</footer>
 </div>
 
+<script src="hoert-der-engel-de.js"></script>
 <script src="../songbook/assets/vexflow-bravura.js"></script>
 
 <script>
@@ -635,6 +637,18 @@ const SONG = {
   parts: {"A": {"cls": "pa", "about": "The verse: two lines, then the same two again."}, "B": {"cls": "pb1", "about": "The Gloria, sung twice. The long “Glo-” walks down F, Dm, Gm, C, F, B♭, then “ria in excelsis Deo” lands back on F."}},
   sections: [{"id": "v1", "part": "A", "caption": "verse 1", "lines": ["[F]Angels [Am]we have [C]heard on [F]high", "[C]Sweetly [F]singing [C7]o’er the [F]plains,", "[F]And the [Am]mountains [C]in re[F]ply", "[C]Echoing [F]their [C7]joyous [F]strains."]}, {"id": "g1", "part": "B", "caption": "Gloria", "lines": ["[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!", "[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!"]}, {"id": "v2", "part": "A", "caption": "verse 2", "lines": ["[F]Shepherds, [Am]why this [C]jubi[F]lee?", "[C]Why your [F]joyous [C7]strains pro[F]long?", "[F]What the [Am]gladsome [C]tidings [F]be", "[C]Which in[F]spire your [C7]heavenly [F]song?"]}, {"id": "g2", "part": "B", "caption": "Gloria", "lines": ["[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!", "[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!"]}, {"id": "v3", "part": "A", "caption": "verse 3", "lines": ["[F]Come to [Am]Bethle[C]hem and [F]see", "[C]Him whose [F]birth the [C7]angels [F]sing;", "[F]Come, a[Am]dore on [C]bended [F]knee", "[C]Christ the [F]Lord, the [C7]newborn [F]King."]}, {"id": "g3", "part": "B", "caption": "Gloria", "lines": ["[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!", "[F]Glo_______[Dm]_______[Gm]_______[C]_______[F]_______[Bb]_______[C]ria, [F]in ex[Gm]cel[F]sis [C]De[F]o!"]}]
 };
+/* German verses, used with permission for the players only. They live in hoert-der-engel-de.js; with none there, the English verses show. */
+if (window.DE_VERSES && DE_VERSES.filter(v => v && v.length).length) {
+  const de = DE_VERSES.filter(v => v && v.length), gloria = SONG.sections.find(x => x.part === 'B');
+  SONG.sections = de.flatMap((lines, i) => [
+    { id: 'v' + (i + 1), part: 'A', caption: 'Strophe ' + (i + 1), lines },
+    { id: 'g' + (i + 1), part: 'B', caption: 'Gloria', lines: gloria.lines }]);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.source').innerHTML = 'Tune: “Gloria,” France, 18th century. German words: Otto Abel (1954), used with permission for the players of this evening only. Please don’t share this page.';
+    document.querySelector('.song-note').hidden = true;
+  });
+}
+
 
 /* ---------- Music helpers ---------- */
 const KEY_NAMES = ['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
