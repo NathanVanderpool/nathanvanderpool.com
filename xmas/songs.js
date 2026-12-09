@@ -37,7 +37,7 @@ window.SONGS = [
   "title": "Stille Nacht, heilige Nacht",
   "key": "G major",
   "time": "6/8",
-  "tempo": 75.0,
+  "tempo": 49.5,
   "credit": "In 6/8, felt in two. Words: Joseph Mohr (1816). Tune: Franz Xaver Gruber (1818). Public domain.",
   "note": "",
   "listen": [

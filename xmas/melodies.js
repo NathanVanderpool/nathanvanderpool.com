@@ -48,7 +48,7 @@ w: There is love _ _ You are loved _ _ _ _
 X:1
 M:6/8
 L:1/16
-Q:3/8=50
+Q:3/8=33
 K:G
 "G"D3 E D2 B,6 | D3 E D2 B,6 |
 w: Stil- _ le Nacht, hei- li- ge Nacht!
