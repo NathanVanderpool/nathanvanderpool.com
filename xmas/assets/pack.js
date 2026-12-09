@@ -2,6 +2,7 @@
    Each player sees their own part; everyone can play the melody and download it as MIDI. */
 {
 const PLAYER = document.body.dataset.player;
+const WHO = (document.querySelector('h1')?.textContent || '').replace(/\s+/, ', ').trim();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const chordName = c => c.replace(/^([A-G])b/, '$1♭').replace(/^([A-G])#/, '$1♯');
 
@@ -79,12 +80,14 @@ function practice(s) {
 document.getElementById('setlist').innerHTML = SONGS.map((s, i) => `<a href="#${s.slug}"><i>${i + 1}</i>${esc(s.title)}</a>`).join('');
 document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
   <section class="song" id="${s.slug}">
+    <div class="print-brand print-only"><img src="../songbook/assets/scc-logo.jpg" alt=""><div>Secret Songbook · xmas edition · ${esc(WHO)}</div></div>
     <div class="song-head"><span class="num">${i + 1}</span><h2>${esc(s.title)}</h2>
       <p class="meta">${esc(s.key)} · ${esc(s.time)} · ${s.time === '6/8' ? Math.round(s.tempo / 1.5) + ' bpm, felt in two' : s.tempo + ' bpm'}</p></div>
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     ${practice(s)}
     <div class="part">${part(s)}</div>
     <p class="credit">${esc(s.credit)}</p>
+    <p class="print-foot print-only">Secret Chord Collective · song ${i + 1} of ${SONGS.length} · just for this evening’s players</p>
   </section>`).join('');
 
 /* draw the music; players load their sounds only when someone presses play */
