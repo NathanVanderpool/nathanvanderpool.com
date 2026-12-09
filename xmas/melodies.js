@@ -49,18 +49,18 @@ X:1
 M:6/8
 L:1/16
 Q:3/8=50
-K:Bb
-"Bb"F3 G F2 D6 | F3 G F2 D6 |
+K:G
+"G"D3 E D2 B,6 | D3 E D2 B,6 |
 w: Stil- _ le Nacht, hei- li- ge Nacht!
-"F"c4 c2 A6 | "Bb"B4 B2 F6 |
+"D"A4 A2 F6 | "G"G4 G2 D6 |
 w: Al- les schläft, ein- sam wacht
-"Eb"G4 G2 B3 A G2 | "Bb"F3 G F2 D6 |
+"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
 w: nur das trau- te hoch- hei- li- ge Paar.
-"Eb"G4 G2 B3 A G2 | "Bb"F3 G F2 D6 |
+"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
 w: Hol- der Kna- be im lo- cki- gen Haar,
-"F7"c4 c2 e3 c A2 | "Bb"B6 d4 z2 |
+"D7"A4 A2 c3 A F2 | "G"G6 B4 z2 |
 w: schlaf in himm- li- scher Ruh, _
-"Bb"B3 F D2 "F7"F3 E C2 | "Bb"B,12 |]
+"G"G3 D B,2 "D7"D3 C A,2 | "G"G,12 |]
 w: schlaf in himm- li- scher _ Ruh.
 `,   // Melody
   },

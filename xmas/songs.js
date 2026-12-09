@@ -35,7 +35,7 @@ window.SONGS = [
  {
   "slug": "stille-nacht",
   "title": "Stille Nacht, heilige Nacht",
-  "key": "B♭ major",
+  "key": "G major",
   "time": "6/8",
   "tempo": 75.0,
   "credit": "In 6/8, felt in two. Words: Joseph Mohr (1816). Tune: Franz Xaver Gruber (1818). Public domain.",
@@ -52,36 +52,36 @@ window.SONGS = [
     "caption": "verse 1",
     "part": "A",
     "lines": [
-     "[Bb]Stille Nacht, heilige Nacht!",
-     "[F]Alles schläft, [Bb]einsam wacht",
-     "[Eb]nur das traute hoch[Bb]heilige Paar.",
-     "[Eb]Holder Knabe im [Bb]lockigen Haar,",
-     "[F7]schlaf in himmlischer [Bb]Ruh,",
-     "[Bb]schlaf in himm[F7]lischer [Bb]Ruh."
+     "[G]Stille Nacht, heilige Nacht!",
+     "[D]Alles schläft, [G]einsam wacht",
+     "[C]nur das traute hoch[G]heilige Paar.",
+     "[C]Holder Knabe im [G]lockigen Haar,",
+     "[D7]schlaf in himmlischer [G]Ruh,",
+     "[G]schlaf in himm[D7]lischer [G]Ruh."
     ]
    },
    {
     "caption": "verse 2",
     "part": "A",
     "lines": [
-     "[Bb]Stille Nacht, heilige Nacht!",
-     "[F]Hirten erst [Bb]kundgemacht",
-     "[Eb]durch der Engel Hal[Bb]leluja,",
-     "[Eb]tönt es laut von [Bb]fern und nah:",
-     "[F7]Christ, der Retter, ist [Bb]da!",
-     "[Bb]Christ, der Ret[F7]ter, ist [Bb]da!"
+     "[G]Stille Nacht, heilige Nacht!",
+     "[D]Hirten erst [G]kundgemacht",
+     "[C]durch der Engel Hal[G]leluja,",
+     "[C]tönt es laut von [G]fern und nah:",
+     "[D7]Christ, der Retter, ist [G]da!",
+     "[G]Christ, der Ret[D7]ter, ist [G]da!"
     ]
    },
    {
     "caption": "verse 3",
     "part": "A",
     "lines": [
-     "[Bb]Stille Nacht, heilige Nacht!",
-     "[F]Gottes Sohn, [Bb]o wie lacht",
-     "[Eb]Lieb aus deinem [Bb]göttlichen Mund,",
-     "[Eb]da uns schlägt die [Bb]rettende Stund,",
-     "[F7]Christ, in deiner Ge[Bb]burt,",
-     "[Bb]Christ, in dei[F7]ner Ge[Bb]burt."
+     "[G]Stille Nacht, heilige Nacht!",
+     "[D]Gottes Sohn, [G]o wie lacht",
+     "[C]Lieb aus deinem [G]göttlichen Mund,",
+     "[C]da uns schlägt die [G]rettende Stund,",
+     "[D7]Christ, in deiner Ge[G]burt,",
+     "[G]Christ, in dei[D7]ner Ge[G]burt."
     ]
    }
   ],
