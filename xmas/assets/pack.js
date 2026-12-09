@@ -1,0 +1,116 @@
+/* Secret Songbook (xmas edition): builds one player's book from songs.js.
+   Each player sees their own part; everyone can play the melody and download it as MIDI. */
+{
+const PLAYER = document.body.dataset.player;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chordName = c => c.replace(/^([A-G])b/, '$1♭').replace(/^([A-G])#/, '$1♯');
+
+/* German verses for Hört der Engel, if they've been filled in (hoert-der-engel-de.js) */
+const DE = (window.DE_VERSES || []).filter(v => v && v.length);
+if (DE.length) {
+  const s = SONGS.find(x => x.slug === 'hoert-der-engel'), gloria = s.sections.find(x => x.part === 'B');
+  s.sections = DE.flatMap((lines, i) => [{ caption: 'Strophe ' + (i + 1), part: 'A', lines }, { caption: 'Gloria', part: 'B', lines: gloria.lines }]);
+  s.credit = 'Tune: “Gloria,” France, 18th century. German words: Otto Abel (1954), used with permission for this evening’s players only.';
+}
+
+/* one line of words with chords: "[F]There is [Bb]love" */
+function chordLine(line) {
+  const parts = line.split(/\[([^\]]+)\]/);
+  let out = parts[0] ? `<span class="seg"><span class="c"></span><span>${words(parts[0])}</span></span>` : '';
+  for (let i = 1; i < parts.length; i += 2) out += `<span class="seg"><span class="c">${esc(chordName(parts[i]))}</span><span>${words(parts[i + 1] || ' ')}</span></span>`;
+  return `<p class="ln">${out}</p>`;
+}
+const words = t => esc(t).replace(/_{3,}/g, '<span class="hold"></span>') || ' ';
+
+function chordSheet(s) {
+  return '<div class="sheet">' + s.sections.map(sec => `<div class="sec"><span class="chip ${sec.part === 'B' ? 'b' : ''}">${esc(sec.caption)}</span>${sec.lines.map(chordLine).join('')}</div>`).join('') + '</div>';
+}
+/* the verses as plain words (for players reading music) */
+const plain = l => l.replace(/\[[^\]]+\]/g, '').replace(/_{3,}/g, '').replace(/\s+/g, ' ').trim();
+function versesText(s, fromVerse) {
+  const vs = s.sections.filter(x => x.part === 'A').slice(fromVerse);
+  if (!vs.length) return '';
+  return `<div class="verses">${vs.map(v => `<div><b>${esc(v.caption)}</b><p>${v.lines.map(l => esc(plain(l))).join('<br>')}</p></div>`).join('')}</div>`;
+}
+const formLine = s => `<p class="form"><b>Order:</b> ${s.sections.map(x => esc(x.caption)).join(' · ')}</p>`;
+
+/* sheet music + a player for it */
+let n = 0;
+const tunes = [];
+function staff(abc, label, opts = {}, abc2) {
+  const id = 'st' + (++n);
+  tunes.push({ id, abc, abc2, opts });
+  return `${label ? `<p class="staff-label">${label}</p>` : ''}<div class="staff" id="${id}"></div>`;
+}
+function player(abc, label, opts = {}) {
+  const id = 'pl' + (++n);
+  tunes.push({ id, abc, opts: { ...opts, hidden: true } });
+  return `<div class="player-row"><span class="lbl">${esc(label)}</span><div id="${id}-ctl"></div><div id="${id}" hidden></div>
+    <div class="links"><a id="${id}-midi" download>Download MIDI</a></div></div>`;
+}
+
+function part(s) {
+  const verseCount = s.sections.filter(x => x.part === 'A').length;
+  if (PLAYER === 'nathan') return chordSheet(s);
+  if (PLAYER === 'gal') {
+    const harm = s.harmony ? s.harmony.map(h => staff(h.abc, `${esc(h.name)}`, { sound: 'harm' }, h.abc2)).join('') : '';
+    return (harm ? `<p class="staff-label">Harmony lines. Pick the one that sits best for you.</p>${harm}` : '') + chordSheet(s);
+  }
+  if (PLAYER === 'kathrin') {
+    return formLine(s) + staff(s.abc.flute, s.abc.flute8va ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody', { flute: true }, s.abc.flute2);
+  }
+  if (PLAYER === 'andre') {
+    return formLine(s) + staff(s.abc.lead, 'Melody, chords and words', {}, s.abc.lead2) + versesText(s, s.versesBelow ? 0 : 1);
+  }
+  return chordSheet(s);
+}
+
+function practice(s) {
+  const own = PLAYER === 'kathrin' ? s.abc.flute : s.abc.lead;
+  let h = '<div class="practice">';
+  h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin' });
+  if (PLAYER === 'gal' && s.harmony) s.harmony.forEach(x => { h += player(x.abc, 'Play the ' + x.name.toLowerCase()); });
+  if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
+  const links = [...s.listen.map(l => ['▶ ' + l.label, l.href]), ...s.sheet.map(l => ['Sheet music: ' + l.label, l.href])];
+  if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
+  return h + '</div>';
+}
+
+document.getElementById('setlist').innerHTML = SONGS.map((s, i) => `<a href="#${s.slug}"><i>${i + 1}</i>${esc(s.title)}</a>`).join('');
+document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
+  <section class="song" id="${s.slug}">
+    <div class="song-head"><span class="num">${i + 1}</span><h2>${esc(s.title)}</h2>
+      <p class="meta">${esc(s.key)} · ${esc(s.time)} · ${s.time === '6/8' ? Math.round(s.tempo / 1.5) + ' bpm, felt in two' : s.tempo + ' bpm'}</p></div>
+    ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+    ${practice(s)}
+    <div class="part">${part(s)}</div>
+    <p class="credit">${esc(s.credit)}</p>
+  </section>`).join('');
+
+/* draw the music; players load their sounds only when someone presses play */
+const PROGRAM = { flute: 73, piano: 0 };
+for (const t of tunes) {
+  const el = document.getElementById(t.id);
+  /* phones get two bars a line at full size; wider screens and print keep the four-bar lines */
+  const w = (el.closest('.part, .practice') || el).clientWidth, narrow = w && w < 620 && t.abc2 && !matchMedia('print').matches;
+  const src = narrow ? t.abc2 : t.abc;
+  const abc = t.opts.flute ? src.replace(/\nK:/, '\n%%MIDI program 73\nK:') : src;
+  const opts = { add_classes: true, paddingtop: 6, paddingbottom: 6, paddingleft: 6, paddingright: 6,
+    format: { gchordfont: 'Atkinson Hyperlegible 13 bold', vocalfont: 'Atkinson Hyperlegible 13', annotationfont: 'Atkinson Hyperlegible 12' } };
+  if (narrow) { opts.scale = 0.82; opts.staffwidth = Math.round((w - 84) / 0.82); } else opts.responsive = 'resize';
+  const vis = ABCJS.renderAbc(t.id, abc, opts)[0];
+  if (!t.opts.hidden) continue;
+  const ctl = document.getElementById(t.id + '-ctl');
+  if (ABCJS.synth.supportsAudio()) {
+    const sc = new ABCJS.synth.SynthController();
+    sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
+    sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true }).catch(() => {});
+  } else ctl.textContent = 'This browser can’t play the melody. Use the MIDI file instead.';
+  try {
+    const midi = ABCJS.synth.getMidiFile(abc, { midiOutputType: 'encoded', chordsOff: true });
+    const a = document.getElementById(t.id + '-midi');
+    a.href = Array.isArray(midi) ? midi[0] : midi;
+    a.download = (document.title.split(' |')[0] + ' - ' + el.closest('.song').querySelector('h2').textContent).replace(/[^\p{L}\p{N} ._-]/gu, '') + '.mid';
+  } catch (e) { document.getElementById(t.id + '-midi')?.remove(); }
+}
+}
