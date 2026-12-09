@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Songbook (xmas edition) | Secret Chord Collective</title>
+<meta name="description" content="The Secret Songbook (xmas edition): words, chords, and recordings for the Christmas songs, in the order we sing them.">
+<meta property="og:title" content="Secret Songbook (xmas edition)">
+<meta property="og:description" content="Words, chords, and recordings for the Christmas songs.">
+<link rel="stylesheet" href="../songbook/assets/fonts.css">
+<link rel="icon" href="../songbook/assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../songbook/assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#d9c29a">
+<style>
+  :root {
+    --kraft: #d9c29a;
+    --kraft-light: #e7d6b3;
+    --ink: #1c1915;
+    --ink-soft: #4a4238;
+    --rust: #c86c46;
+    --rust-ink: #80361a;
+    --mustard: #d4a33b;
+    --slate: #454b52;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kraft); color: var(--ink); font-family: 'Atkinson Hyperlegible', sans-serif; }
+  a { color: var(--rust-ink); }
+  a:hover { color: var(--ink); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .display { font-family: 'Staatliches', sans-serif; font-weight: 400; }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding-top: 56px; padding-bottom: 40px; }
+  header img { width: 168px; height: 168px; flex: 0 0 auto; display: block; border-radius: 50%; object-fit: cover; background: var(--kraft-light); }
+  h1 { margin: 0; flex: 1 1 420px; min-width: 0; font-size: clamp(56px, 9vw, 104px); line-height: .9; letter-spacing: .01em; }
+  h2 { margin: 0 0 20px; font-size: 32px; letter-spacing: .04em; }
+
+
+  .install { padding-bottom: 32px; }
+  .install-btn { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 30rem; min-height: 64px; padding: 10px 18px 10px 12px;
+    border: 2px solid var(--ink); border-radius: 12px; background: var(--kraft-light); color: var(--ink); text-align: left; cursor: pointer;
+    font: 700 18px/1.3 'Atkinson Hyperlegible', sans-serif; }
+  .install-btn img { border-radius: 50%; flex: none; }
+  .install-btn small { display: block; font-weight: 400; font-size: 15px; color: var(--ink-soft); }
+  .install-btn:hover, .install-btn:focus-visible { background: var(--kraft); }
+  .install-how { max-width: 30rem; margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
+  .install-how svg { vertical-align: -3px; }
+  .songs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 20px; padding-bottom: 64px; }
+  .song { background: var(--kraft-light); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .song-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+  .song h3 { margin: 0; font-size: 44px; line-height: 1; letter-spacing: .02em; }
+  .song-top p { margin: 0; font-size: 17px; color: var(--ink-soft); }
+  .song-top b { color: var(--ink); }
+
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .strip li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .seg { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 4px; font-family: 'Staatliches', sans-serif; font-size: 16px; letter-spacing: .04em; color: var(--ink); }
+  .pa { background: var(--mustard); }
+  .pb1 { background: var(--rust); }
+  .pb2 { background: var(--rust-ink); color: var(--kraft-light); }
+  .pc { background: var(--slate); color: var(--kraft-light); }
+  .cap { font-size: 12px; line-height: 1.2; color: var(--ink-soft); text-align: center; }
+
+  .song dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 17px; line-height: 1.45; }
+  .song dt { font-weight: 700; }
+  .song dd { margin: 0; color: var(--ink-soft); }
+
+  .song-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--slate); }
+  .rec-kind { flex: none; font-family: 'Staatliches', sans-serif; font-size: 15px; letter-spacing: .06em; line-height: 1; padding: 4px 7px; border: 1.5px solid var(--slate); border-radius: 3px; }
+  .open { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--ink); color: var(--kraft-light); text-decoration: none; font-family: 'Staatliches', sans-serif; font-size: 20px; letter-spacing: .05em; }
+  .open:hover, .open:focus-visible { background: var(--rust-ink); color: var(--kraft-light); }
+
+  footer { background: var(--ink); color: var(--kraft-light); }
+  footer .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 17px; line-height: 1.5; }
+  footer p { margin: 0; }
+  footer a { color: var(--mustard); }
+  footer a:hover { color: var(--kraft-light); }
+  footer .display { font-size: 22px; letter-spacing: .06em; color: var(--mustard); }
+
+  @media (max-width: 600px) {
+    header { padding-top: 32px; gap: 20px; }
+    header img { width: 128px; height: 128px; }
+    .song { padding: 22px; }
+    .song h3 { font-size: 36px; }
+  }
+  .edition { display: block; font-size: .42em; letter-spacing: .08em; color: var(--rust-ink); margin-top: .15em; }
+  .intro { max-width: 40rem; margin: -8px 0 24px; font-size: 19px; line-height: 1.5; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 1.1em; height: 1.1em; margin-right: .35em; border-radius: 50%;
+    background: var(--ink); color: var(--kraft-light); font-size: .6em; vertical-align: .25em; }
+  .song-top p { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img src="../songbook/assets/scc-logo.jpg" alt="Secret Chord Collective logo">
+  <h1 class="display">Secret Songbook <span class="edition">xmas edition</span></h1>
+</header>
+
+
+<main class="wrap" aria-labelledby="songs-h">
+  <h2 id="songs-h" class="display">The songs, in order</h2>
+  <p class="intro">Five songs for the evening, in the order we sing them. Each one has the words and chords, and a recording to sing along with.</p>
+  <div class="songs">
+    <article class="song">
+      <div class="song-top">
+        <h3 class="display"><span class="num">1</span>There Is Love, You Are Loved</h3>
+        <p><b>F major</b></p>
+      </div>
+      <ol class="strip" aria-label="Song structure"><li><span class="seg pa">A</span><span class="cap">chant</span></li><li><span class="seg pa">A</span><span class="cap">again…</span></li></ol>
+      <dl>
+        <dt>Singers</dt><dd>The melody, or one of two harmonies. Pick yours on the page.</dd>
+        <dt>Players</dt><dd>Two chords, F and B♭, round and round.</dd>
+      </dl>
+      <div class="song-foot">
+        <span class="status">Nathan’s recording</span>
+        <a class="open" href="there-is-love.html" aria-label="Open There Is Love, You Are Loved">Open song <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="song">
+      <div class="song-top">
+        <h3 class="display"><span class="num">2</span>Stille Nacht, heilige Nacht</h3>
+        <p><b>B♭ major</b> · in 6/8</p>
+      </div>
+      <ol class="strip" aria-label="Song structure"><li><span class="seg pa">A</span><span class="cap">verse 1</span></li><li><span class="seg pa">A</span><span class="cap">verse 2</span></li><li><span class="seg pa">A</span><span class="cap">verse 3</span></li></ol>
+      <dl>
+        <dt>Singers</dt><dd>The melody, three verses.</dd>
+        <dt>Players</dt><dd>B♭, F, E♭ and F7. In 6/8, felt in two.</dd>
+      </dl>
+      <div class="song-foot">
+        <span class="status">Listen on YouTube</span>
+        <a class="open" href="stille-nacht.html" aria-label="Open Stille Nacht, heilige Nacht">Open song <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="song">
+      <div class="song-top">
+        <h3 class="display"><span class="num">3</span>Hört, der Engel helle Lieder</h3>
+        <p><b>F major</b></p>
+      </div>
+      <ol class="strip" aria-label="Song structure"><li><span class="seg pa">A</span><span class="cap">verse 1</span></li><li><span class="seg pb1">B</span><span class="cap">Gloria</span></li><li><span class="seg pa">A</span><span class="cap">verse 2</span></li><li><span class="seg pb1">B</span><span class="cap">Gloria</span></li><li><span class="seg pa">A</span><span class="cap">verse 3</span></li><li><span class="seg pb1">B</span><span class="cap">Gloria</span></li></ol>
+      <dl>
+        <dt>Singers</dt><dd>The melody. Verse, then the long Gloria.</dd>
+        <dt>Players</dt><dd>Verse: F, Am, C, C7. Gloria walks down F, Dm, Gm, C, F, B♭.</dd>
+      </dl>
+      <div class="song-foot">
+        <span class="status">Listen on YouTube</span>
+        <a class="open" href="hoert-der-engel.html" aria-label="Open Hört, der Engel helle Lieder">Open song <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="song">
+      <div class="song-top">
+        <h3 class="display"><span class="num">4</span>This Little Light of Mine</h3>
+        <p><b>G major</b></p>
+      </div>
+      <ol class="strip" aria-label="Song structure"><li><span class="seg pa">A</span><span class="cap">verse 1</span></li><li><span class="seg pa">A</span><span class="cap">everywhere</span></li><li><span class="seg pa">A</span><span class="cap">bushel</span></li><li><span class="seg pa">A</span><span class="cap">verse 1</span></li></ol>
+      <dl>
+        <dt>Singers</dt><dd>The melody. Easy to pick up by the second verse.</dd>
+        <dt>Players</dt><dd>G, G7, C, B7, Em, D. While the candlelight is passed around.</dd>
+      </dl>
+      <div class="song-foot">
+        <span class="status">Listen on YouTube</span>
+        <a class="open" href="this-little-light.html" aria-label="Open This Little Light of Mine">Open song <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    <article class="song">
+      <div class="song-top">
+        <h3 class="display"><span class="num">5</span>O du fröhliche</h3>
+        <p><b>D major</b></p>
+      </div>
+      <ol class="strip" aria-label="Song structure"><li><span class="seg pa">A</span><span class="cap">verse 1</span></li><li><span class="seg pa">A</span><span class="cap">verse 2</span></li><li><span class="seg pa">A</span><span class="cap">verse 3</span></li></ol>
+      <dl>
+        <dt>Singers</dt><dd>The melody, three verses.</dd>
+        <dt>Players</dt><dd>D, G, A, E, A7.</dd>
+      </dl>
+      <div class="song-foot">
+        <span class="status">Listen on YouTube</span>
+        <a class="open" href="o-du-froehliche.html" aria-label="Open O du fröhliche">Open song <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Stuck on a part, or found a wrong chord? Write to Nathan at <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a>.</p>
+    <p class="display">Secret Chord Collective</p>
+  </div>
+</footer>
+
+</body>
+</html>
