@@ -25,6 +25,8 @@ h1 span { display: block; font-size: .42em; color: var(--rust-ink); letter-spaci
 .setlist a i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--kraft-light); font-size: 14px; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 12px; }
 .btn svg { margin-right: 8px; }
+.actions { align-items: center; }
+.use { font-size: 18px; }
 .inst { margin: 0; font-family: 'Staatliches', sans-serif; font-size: 28px; letter-spacing: .06em; color: var(--rust-ink); line-height: 1; }
 .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 6px; border: 2px solid var(--ink);
   background: var(--ink); color: var(--kraft-light); text-decoration: none; font-size: 20px; cursor: pointer; }
