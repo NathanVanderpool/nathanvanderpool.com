@@ -49,18 +49,18 @@ X:1
 M:6/8
 L:1/16
 Q:3/8=33
-K:G
-"G"D3 E D2 B,6 | D3 E D2 B,6 |
+K:G clef=bass
+"G"D,3 E, D,2 B,,6 | D,3 E, D,2 B,,6 |
 w: Stil- _ le Nacht, hei- li- ge Nacht!
-"D"A4 A2 F6 | "G"G4 G2 D6 |
+"D"A,4 A,2 F,6 | "G"G,4 G,2 D,6 |
 w: Al- les schläft, ein- sam wacht
-"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
+"C"E,4 E,2 G,3 F, E,2 | "G"D,3 E, D,2 B,,6 |
 w: nur das trau- te hoch- hei- li- ge Paar.
-"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
+"C"E,4 E,2 G,3 F, E,2 | "G"D,3 E, D,2 B,,6 |
 w: Hol- der Kna- be im lo- cki- gen Haar,
-"D7"A4 A2 c3 A F2 | "G"G6 B4 z2 |
+"D7"A,4 A,2 C3 A, F,2 | "G"G,6 B,4 z2 |
 w: schlaf in himm- li- scher Ruh, _
-"G"G2 D2 B,2 "D7"D3 C A,2 | "G"G,12 |]
+"G"G,2 D,2 B,,2 "D7"D,3 C, A,,2 | "G"G,,12 |]
 w: schlaf _ in himm- li- scher Ruh.
 `,   // Melody
     harmony: `
