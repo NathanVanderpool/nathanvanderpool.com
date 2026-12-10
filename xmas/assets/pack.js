@@ -56,7 +56,8 @@ const ICON = {
   pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5zM20 4v16L8 12z"/></svg>' };
 function mixer(s) {
-  const parts = [['melody', 'Melody'], ['harmony', 'Harmony'], ['flute', 'Flute']].map(([key, name]) => ({ key, name, abc: tune(s, key) })).filter(p => p.abc);
+  const who = { melody: s.lead === 'gal' ? 'Melody (Gal)' : 'Melody', harmony: s.harmonyBy === 'nathan' ? 'Harmony (Nathan)' : s.harmonyBy === 'gal' ? 'Harmony (Gal)' : 'Harmony', flute: 'Flute' };
+  const parts = ['melody', 'harmony', 'flute'].map(key => ({ key, name: who[key], abc: tune(s, key) })).filter(p => p.abc);
   if (parts.length < 2) return '';
   const id = 'mx' + (++n);
   mixers.push({ id, parts });
@@ -87,9 +88,10 @@ function player(abc, label, opts = {}) {
 
 function part(s) {
   const verseCount = s.sections.filter(x => x.part === 'A').length;
-  if (PLAYER === 'nathan') return chordSheet(s);
+  if (PLAYER === 'nathan') return (s.harmonyBy === 'nathan' ? staff(tune(s, 'harmony'), 'Your harmony') : '') + chordSheet(s);
   if (PLAYER === 'gal') {
-    const harm = s.harmony ? s.harmony.map(h => staff(tune(s, h.part), `${esc(h.name)}`)).join('') : '';
+    if (s.lead === 'gal') return staff(tune(s), 'You sing the lead') + chordSheet(s);
+    const harm = s.harmony && s.harmonyBy !== 'nathan' ? s.harmony.map(h => staff(tune(s, h.part), `${esc(h.name)}`)).join('') : '';
     const lead = s.harmony?.length > 1 ? '<p class="staff-label">Harmony lines. Pick the one that sits best for you.</p>' : '';
     return (harm ? lead + harm : '') + chordSheet(s);
   }

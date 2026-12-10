@@ -81,7 +81,8 @@ window.SONGS = [
     "part": "harmony",
     "name": "Your harmony"
    }
-  ]
+  ],
+  "harmonyBy": "gal"
  },
  {
   "slug": "hoert-der-engel",
@@ -166,7 +167,8 @@ window.SONGS = [
     "part": "harmony",
     "name": "Your harmony"
    }
-  ]
+  ],
+  "harmonyBy": "gal"
  },
  {
   "slug": "this-little-light",
@@ -175,7 +177,7 @@ window.SONGS = [
   "time": "4/4",
   "tempo": 96,
   "credit": "African American spiritual. Public domain.",
-  "note": "The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
+  "note": "Gal sings the lead and Nathan the harmony. The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
   "listen": [],
   "recording": null,
   "sections": [
@@ -186,11 +188,11 @@ window.SONGS = [
      "[G]This little light of mine,",
      "I’m gonna let it [G7]shine,",
      "[C]This little light of mine,",
-     "[G]I’m gonna let it shine,",
+     "I’m gonna let it [G]shine,",
      "[G]This little light of mine,",
      "I’m gonna let it shine.",
-     "[D7]Let it [G]shine, let it [C]shine,",
-     "[D7]let it [G]shine."
+     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[D7]let it [G]shine. [C]  [G]"
     ]
    },
    {
@@ -200,11 +202,11 @@ window.SONGS = [
      "[G]Everywhere I go,",
      "I’m gonna let it [G7]shine,",
      "[C]Everywhere I go,",
-     "[G]I’m gonna let it shine,",
+     "I’m gonna let it [G]shine,",
      "[G]Everywhere I go,",
      "I’m gonna let it shine.",
-     "[D7]Let it [G]shine, let it [C]shine,",
-     "[D7]let it [G]shine."
+     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[D7]let it [G]shine. [C]  [G]"
     ]
    },
    {
@@ -214,11 +216,11 @@ window.SONGS = [
      "[G]Hide it under a bushel? No!",
      "I’m gonna let it [G7]shine,",
      "[C]Hide it under a bushel? No!",
-     "[G]I’m gonna let it shine,",
+     "I’m gonna let it [G]shine,",
      "[G]Hide it under a bushel? No!",
      "I’m gonna let it shine.",
-     "[D7]Let it [G]shine, let it [C]shine,",
-     "[D7]let it [G]shine."
+     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[D7]let it [G]shine. [C]  [G]"
     ]
    },
    {
@@ -228,15 +230,23 @@ window.SONGS = [
      "[G]This little light of mine,",
      "I’m gonna let it [G7]shine,",
      "[C]This little light of mine,",
-     "[G]I’m gonna let it shine,",
+     "I’m gonna let it [G]shine,",
      "[G]This little light of mine,",
      "I’m gonna let it shine.",
-     "[D7]Let it [G]shine, let it [C]shine,",
-     "[D7]let it [G]shine."
+     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[D7]let it [G]shine. [C]  [G]"
     ]
    }
   ],
-  "versesBelow": false
+  "versesBelow": false,
+  "harmony": [
+   {
+    "part": "harmony",
+    "name": "Your harmony"
+   }
+  ],
+  "harmonyBy": "nathan",
+  "lead": "gal"
  },
  {
   "slug": "o-du-froehliche",

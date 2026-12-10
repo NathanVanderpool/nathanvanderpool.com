@@ -161,6 +161,9 @@ footer { max-width: 900px; margin: 0 auto; padding: 10px 20px 40px; font-size: 1
   /* a harmony line above the chord sheet: tighten both so the song stays on one page */
   .part:has(.staff) .sheet { columns: 3; column-gap: 8mm; max-width: none; }
   .part:has(.staff) .ln { font-size: 9.5pt; margin-bottom: 1px; }
+  /* This Little Light: four short verses, so four columns under the music */
+  #this-little-light .part:has(.staff) .sheet { columns: 4; column-gap: 8mm; }
+  #this-little-light .part:has(.staff) .ln { font-size: 9.5pt; }
   .part:has(.sheet) .staff-wrap { width: 74%; margin: 0 auto; }
   .part:has(.staff) .chip { font-size: 8.5pt; }
   .verses { columns: 3; font-size: 9.5pt; margin-top: 3mm; }

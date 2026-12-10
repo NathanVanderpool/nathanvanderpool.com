@@ -156,15 +156,41 @@ M:4/4
 L:1/16
 Q:1/4=96
 K:G
-"G"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | "G7"G16 |
+"G"D4 E2 D2 G2 A2- A2 G2- | G16 | B4 B2 A2 B2 A4 "G7"G2- | G16 |
+w: This lit- tle light of _ mine, _ I’m gon- na let it shine, _
+"C"E4 E2 E2 G2 A4 G2- | G16 | G4 G2 E2 G2 G4 "G"E2 | D16 |
 w: This lit- tle light of mine, _ I’m gon- na let it shine, _
-"C"E4 E2 E2 G2 A4 G2- | G16 | "G"G4 G2 E2 G2 G4 E2 | D16 |
+D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | G4 z4 "Em"G2 G2- G2 "G"A2 |
+w: This lit- tle light of mine, _ I’m gon- na let it shine. _ Let it _ shine,
+B4 z4 "C"B2 B2- B2 "Am"B2 | A4 z4 "D7"B2 A2- A2 "G"G2- | G8 "C"z4 z2 "G"z2 | z16 |]
+w: _ let it _ shine, _ let it _ shine _
+`,   // Melody: Gal sings the lead
+    harmony: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=96
+K:G clef=bass
+"G"B,4 B,2 C2 B,2 C2- C2 B,2- | B,16 | B,4 B,2 C2 B,2 C4 "G7"B,2- | B,16 |
+w: This lit- tle light of _ mine, _ I’m gon- na let it shine, _
+"C"C4 C2 C2 C2 C4 C2- | C16 | C4 C2 C2 C2 A,4 "G"G,2 | B,16 |
 w: This lit- tle light of mine, _ I’m gon- na let it shine, _
-"G"D4 E2 D2 G2 A4 G2- | G16 | B4 B2 A2 B2 A4 G2- | G12 "D7"G2 G2 |
-w: This lit- tle light of mine, _ I’m gon- na let it shine. _ Let it
-"G"G4 z8 G2 G2 | "C"G4 z8 "D7"G2 G2 | "G"G16- | G16 |]
-w: shine, let it shine, let it shine. _
-`,   // Melody
+G,4 G,2 A,2 G,2 A,4 B,2- | B,16 | B,4 B,2 C2 B,2 C4 B,2- | B,4 z4 "Em"B,2 B,2- B,2 "G"D2- |
+w: This lit- tle light of mine, _ I’m gon- na let it shine. _ Let it _ shine,
+D4 z4 "C"D2 D2- D2 "Am"D2- | D4 z4 "D7"D2 D4 "G"D2 | B,8 "C"z4 z2 "G"z2 | z16 |]
+w: _ let it _ shine, _ let it shine _
+`,   // Nathan's harmony (from Nathan's MuseScore file)
+    flute: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=96
+K:G
+"G"z8 d4- d2 g2- | g4- g2 f2 e2 z2 f2 z2 | g4 d2 e2 g2 e2 z2 "G7"d2- | d2 z2 b4 a4 g4 |
+"C"z8 e4- e2 g2- | g2 z2 g2 a2 g2 z2 g2 z2 | g14- "G"g2- | g4 z4 z2 d2 e2 z2 |
+d4 e2 d2- d4- d2 g2- | g4- g2 f2 e2 z2 f2 z2 | g4 d2 e2 g2 e2 z2 d2- | d4 z4 "Em"b2 b2- b2 "G"g2- |
+g4 z4 "C"a2 a2- a2 "Am"e2- | e2 f2 g2 z2 "D7"g2 a2- a2 "G"b2- | b4 g2 z2 "C"g2 z2 e2 "G"d2- | d8 z8 |]
+`,   // Kathrin's flute part (from Nathan's MuseScore file)
   },
   'o-du-froehliche': {  // O du fröhliche
     fluteOctaveUp: false,   // write it an octave higher on Kathrin's flute part
