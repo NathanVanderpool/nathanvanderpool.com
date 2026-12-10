@@ -53,6 +53,9 @@ main { max-width: 900px; margin: 0 auto; padding: 8px 20px 24px; }
   color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; background: var(--paper); }
 .links a:hover { background: var(--kraft); }
 audio { width: 100%; }
+/* just Nathan's recording: a small box that fits the player */
+.practice.rec-only { width: fit-content; max-width: 100%; padding: 10px 14px; }
+.practice.rec-only audio { width: 340px; max-width: calc(100vw - 80px); height: 40px; display: block; }
 /* abcjs player bar, in our colors */
 .abcjs-inline-audio { background: var(--ink); border-radius: 6px; height: 40px; padding: 0 8px; }
 .abcjs-inline-audio .abcjs-btn { background: var(--ink); }

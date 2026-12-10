@@ -75,7 +75,7 @@ function practice(s) {
   const fl = PLAYER === 'kathrin' && tune(s, 'flute');
   const up = PLAYER === 'kathrin' && !fl && !!MELODIES[s.slug]?.fluteOctaveUp;
   const own = PLAYER === 'kathrin' ? noWords(fl || tune(s)) : tune(s);
-  let h = '<div class="practice">';
+  let h = `<div class="practice${s.recording ? ' rec-only' : ''}">`;
   /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
   if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
   if (!s.recording && PLAYER === 'gal' && s.harmony) s.harmony.forEach(x => { h += player(tune(s, x.part), 'Play ' + x.name.toLowerCase()); });
