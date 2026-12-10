@@ -7,7 +7,7 @@ window.SONGS = [
   "time": "4/4",
   "tempo": 70,
   "credit": "An Agapic Chant, made with Caro and Vivian. From the Chantbook.",
-  "note": "Sung round and round. Most people sing the melody; the two harmonies sit above and below it.",
+  "note": "",
   "listen": [],
   "recording": "assets/there-is-love.mp3",
   "sections": [
