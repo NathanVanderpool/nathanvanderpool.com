@@ -48,8 +48,7 @@ function staff(abc, label, opts = {}) {
 function player(abc, label, opts = {}) {
   const id = 'pl' + (++n);
   tunes.push({ id, abc, opts: { ...opts, hidden: true } });
-  return `<div class="player-row"><span class="lbl">${esc(label)}</span><div id="${id}-ctl"></div><div id="${id}" hidden></div>
-    <div class="links"><a id="${id}-midi" download>Download MIDI</a></div></div>`;
+  return `<div class="player-row"><span class="lbl">${esc(label)} <small>(midi)</small></span><div id="${id}-ctl"></div><div id="${id}" hidden></div></div>`;
 }
 
 function part(s) {
@@ -117,12 +116,6 @@ for (const t of tunes) {
     const sc = new ABCJS.synth.SynthController();
     sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
     sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }).catch(() => {});
-  } else ctl.textContent = 'This browser can’t play the melody. Use the MIDI file instead.';
-  try {
-    const midi = ABCJS.synth.getMidiFile(abc, { midiOutputType: 'encoded', chordsOff: true });
-    const a = document.getElementById(t.id + '-midi');
-    a.href = Array.isArray(midi) ? midi[0] : midi;
-    a.download = (document.title.split(' |')[0] + ' - ' + el.closest('.song').querySelector('h2').textContent).replace(/[^\p{L}\p{N} ._-]/gu, '') + '.mid';
-  } catch (e) { document.getElementById(t.id + '-midi')?.remove(); }
+  } else ctl.textContent = 'This browser can’t play the melody.';
 }
 }
