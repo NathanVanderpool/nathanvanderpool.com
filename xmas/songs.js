@@ -20,17 +20,7 @@ window.SONGS = [
     ]
    }
   ],
-  "versesBelow": false,
-  "harmony": [
-   {
-    "part": "high",
-    "name": "High harmony"
-   },
-   {
-    "part": "low",
-    "name": "Low harmony"
-   }
-  ]
+  "versesBelow": false
  },
  {
   "slug": "stille-nacht",
