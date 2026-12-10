@@ -176,12 +176,7 @@ window.SONGS = [
   "tempo": 96,
   "credit": "African American spiritual. Public domain.",
   "note": "The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
-  "listen": [
-   {
-    "label": "The Freedom Singers, from Sing for Freedom (Smithsonian Folkways)",
-    "href": "https://www.youtube.com/watch?v=Au0AFyB-m_8"
-   }
-  ],
+  "listen": [],
   "recording": null,
   "sections": [
    {
