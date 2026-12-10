@@ -164,7 +164,13 @@ window.SONGS = [
     ]
    }
   ],
-  "versesBelow": true
+  "versesBelow": true,
+  "harmony": [
+   {
+    "part": "harmony",
+    "name": "Your harmony"
+   }
+  ]
  },
  {
   "slug": "this-little-light",

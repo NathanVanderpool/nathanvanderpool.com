@@ -127,7 +127,7 @@ footer { max-width: 900px; margin: 0 auto; padding: 10px 20px 40px; font-size: 1
   .part { margin-top: 4mm; flex: 1; }
   .staff-label { font-size: 10pt; color: var(--soft); text-align: center; margin-top: 4mm; }
   .staff { padding: 0; }
-  .part .staff { width: 84%; margin: 0 auto; }
+  .part .staff-wrap { width: 84%; margin: 0 auto; }
   .sheet { columns: 2; column-gap: 12mm; max-width: 170mm; margin: 0 auto; }
   .sec { margin-top: 3mm; }
   .chip { background: none !important; padding: 0; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 10pt; letter-spacing: .12em; color: var(--soft); }
@@ -135,6 +135,11 @@ footer { max-width: 900px; margin: 0 auto; padding: 10px 20px 40px; font-size: 1
   .sheet .sec:first-child { margin-top: 0; }
   .seg .c { color: #a8451f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .hold { width: 1.5em; border-color: var(--soft); }
+  /* a harmony line above the chord sheet: tighten both so the song stays on one page */
+  .part:has(.staff) .sheet { columns: 3; column-gap: 8mm; max-width: none; }
+  .part:has(.staff) .ln { font-size: 9.5pt; margin-bottom: 1px; }
+  .part:has(.sheet) .staff-wrap { width: 74%; margin: 0 auto; }
+  .part:has(.staff) .chip { font-size: 8.5pt; }
   .verses { columns: 3; font-size: 9.5pt; margin-top: 3mm; }
   .credit { text-align: center; font-size: 8.5pt; color: var(--soft); margin-top: 3mm; }
   .print-foot { text-align: center; font-size: 8pt; color: var(--soft); letter-spacing: .06em; margin: 1.5mm 0 0; }

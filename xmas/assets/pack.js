@@ -43,7 +43,7 @@ const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
 function staff(abc, label, opts = {}) {
   const id = 'st' + (++n);
   tunes.push({ id, abc, opts });
-  return `${label ? `<p class="staff-label">${label}</p>` : ''}<div class="staff" id="${id}"></div>`;
+  return `${label ? `<p class="staff-label">${label}</p>` : ''}<div class="staff-wrap"><div class="staff" id="${id}"></div></div>`;
 }
 function player(abc, label, opts = {}) {
   const id = 'pl' + (++n);
@@ -57,11 +57,13 @@ function part(s) {
   if (PLAYER === 'nathan') return chordSheet(s);
   if (PLAYER === 'gal') {
     const harm = s.harmony ? s.harmony.map(h => staff(tune(s, h.part), `${esc(h.name)}`)).join('') : '';
-    return (harm ? `<p class="staff-label">Harmony lines. Pick the one that sits best for you.</p>${harm}` : '') + chordSheet(s);
+    const lead = s.harmony?.length > 1 ? '<p class="staff-label">Harmony lines. Pick the one that sits best for you.</p>' : '';
+    return (harm ? lead + harm : '') + chordSheet(s);
   }
   if (PLAYER === 'kathrin') {
-    const up = !!MELODIES[s.slug]?.fluteOctaveUp;
-    return formLine(s) + staff(noWords(tune(s)), up ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody', { flute: true, up });
+    const own = tune(s, 'flute'), up = !own && !!MELODIES[s.slug]?.fluteOctaveUp;
+    const label = own ? 'Your flute part' : up ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody';
+    return formLine(s) + staff(noWords(own || tune(s)), label, { flute: true, up });
   }
   if (PLAYER === 'andre') {
     return formLine(s) + staff(tune(s), 'Melody, chords and words') + versesText(s, s.versesBelow ? 0 : 1);
@@ -70,11 +72,13 @@ function part(s) {
 }
 
 function practice(s) {
-  const up = PLAYER === 'kathrin' && !!MELODIES[s.slug]?.fluteOctaveUp;
-  const own = PLAYER === 'kathrin' ? noWords(tune(s)) : tune(s);
+  const fl = PLAYER === 'kathrin' && tune(s, 'flute');
+  const up = PLAYER === 'kathrin' && !fl && !!MELODIES[s.slug]?.fluteOctaveUp;
+  const own = PLAYER === 'kathrin' ? noWords(fl || tune(s)) : tune(s);
   let h = '<div class="practice">';
   /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
-  if (!s.recording) h += player(own, 'Play the melody', { flute: PLAYER === 'kathrin', up });
+  if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
+  if (!s.recording && PLAYER === 'gal' && s.harmony) s.harmony.forEach(x => { h += player(tune(s, x.part), 'Play ' + x.name.toLowerCase()); });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
   const links = s.listen.map(l => ['▶ Listen: ' + l.label, l.href]);
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
