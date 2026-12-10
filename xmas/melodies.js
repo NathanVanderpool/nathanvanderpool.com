@@ -49,18 +49,18 @@ X:1
 M:6/8
 L:1/16
 Q:3/8=33
-K:D
-"D"A3 B A2 F6 | A3 B A2 F6 |
+K:G
+"G"D3 E D2 B,6 | D3 E D2 B,6 |
 w: Stil- _ le Nacht, hei- li- ge Nacht!
-"A"e4 e2 c6 | "D"d4 d2 A6 |
+"D"A4 A2 F6 | "G"G4 G2 D6 |
 w: Al- les schläft, ein- sam wacht
-"G"B4 B2 d3 c B2 | "D"A3 B A2 F6 |
+"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
 w: nur das trau- te hoch- hei- li- ge Paar.
-"G"B4 B2 d3 c B2 | "D"A3 B A2 F6 |
+"C"E4 E2 G3 F E2 | "G"D3 E D2 B,6 |
 w: Hol- der Kna- be im lo- cki- gen Haar,
-"A7"e4 e2 g3 e c2 | "D"d6 f4 z2 |
+"D7"A4 A2 c3 A F2 | "G"G6 B4 z2 |
 w: schlaf in himm- li- scher Ruh, _
-"D"d2 A2 F2 "A7"A3 G E2 | "D"D12 |]
+"G"G2 D2 B,2 "D7"D3 C A,2 | "G"G,12 |]
 w: schlaf _ in himm- li- scher Ruh.
 `,   // Melody
     harmony: `
@@ -68,18 +68,18 @@ X:1
 M:6/8
 L:1/16
 Q:3/8=33
-K:D
-"D"F3 G F2 D6 | F3 G F2 D6 |
+K:G
+"G"B3 c B2 G6 | B3 c B2 G6 |
 w: Stil- _ le Nacht, hei- li- ge Nacht!
-"A"c4 A2 A6 | "D"A4 B2 d6 |
+"D"F4 D2 D6 | "G"D4 E2 G6 |
 w: Al- les schläft, ein- sam wacht
-"G"d4 d2 g3 g g2 | "D"f3 g f2 d6 |
+"C"G4 G2 c3 c c2 | "G"B3 c B2 G6 |
 w: nur das trau- te hoch- hei- li- ge Paar.
-"G"d4 d2 g3 g g2 | "D"f3 g f2 d6 |
+"C"G4 G2 c3 c c2 | "G"B3 c B2 G6 |
 w: Hol- der Kna- be im lo- cki- gen Haar,
-"A7"c4 c2 e3 f g2 | "D"f6 d4 z2 |
+"D7"F4 F2 A3 B c2 | "G"B6 G4 z2 |
 w: schlaf in himm- li- scher Ruh, _
-"D"d4 d2 "A7"c3 d e2 | "D"d12 |]
+"G"G4 G2 "D7"F3 G A2 | "G"G12 |]
 w: schlaf in himm- li- scher Ruh.
 `,   // Gal's harmony (from Nathan's MuseScore file)
     flute: `
@@ -87,13 +87,13 @@ X:1
 M:6/8
 L:1/16
 Q:3/8=33
-K:D
-"D"a3 b a2 f6 | a3 b a2 f6 |
-"A"e'4 e'2 c'6 | "D"d'4 d'2 a6 |
-"G"b4 b2 d'3 c' b2 | "D"a3 b a2 f6 |
-"G"b4 b2 d'3 c' b2 | "D"a3 b a2 f6 |
-"A7"e'4 e'2 g'3 e' c'2 | "D"d'6 f'4 z2 |
-"D"d'2 a2 f2 "A7"a3 g e2 | "D"d12 |]
+K:G
+"G"d3 e d2 B6 | d3 e d2 B6 |
+"D"a4 a2 f6 | "G"g4 g2 d6 |
+"C"e4 e2 g3 f e2 | "G"d3 e d2 B6 |
+"C"e4 e2 g3 f e2 | "G"d3 e d2 B6 |
+"D7"a4 a2 c'3 a f2 | "G"g6 b4 z2 |
+"G"g2 d2 B2 "D7"d3 c A2 | "G"G12 |]
 `,   // Kathrin's flute part (from Nathan's MuseScore file)
   },
   'hoert-der-engel': {  // Angels We Have Heard on High
