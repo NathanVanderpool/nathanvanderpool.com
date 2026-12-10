@@ -40,12 +40,25 @@ let n = 0;
 const tunes = [];
 const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
-/* two tunes in the same key and meter as one, with each on its own voice */
-function bothVoices(a, b) {
+/* several parts of one song as one tune, each on its own voice and sound */
+const SOUND = { melody: 0, harmony: 52, flute: 73 };   // piano, choir, flute
+function combine(parts) {
   const split = t => { const L = noWords(t).split('\n'), k = L.findIndex(l => /^K:/.test(l)); return [L.slice(0, k + 1), L.slice(k + 1).filter(Boolean)]; };
-  const [head, ma] = split(a), [, mb] = split(b);
+  const [head] = split(parts[0].abc);
   const hd = head.filter(l => !/^K:/.test(l)), key = head.find(l => /^K:/.test(l));
-  return [...hd, '%%score (1 2)', 'V:1 name=Melody', 'V:2 name=Harmony', key, 'V:1', ...ma, 'V:2', ...mb].join('\n');
+  const out = [...hd, `%%score (${parts.map((_, i) => i + 1).join(' ')})`, ...parts.map((p, i) => `V:${i + 1} name=${p.name}`), key];
+  parts.forEach((p, i) => out.push(`V:${i + 1}`, `%%MIDI program ${SOUND[p.key] ?? 0}`, ...split(p.abc)[1]));
+  return out.join('\n');
+}
+const mixers = [];
+function mixer(s) {
+  const parts = [['melody', 'Melody'], ['harmony', 'Harmony'], ['flute', 'Flute']].map(([key, name]) => ({ key, name, abc: tune(s, key) })).filter(p => p.abc);
+  if (parts.length < 2) return '';
+  const id = 'mx' + (++n);
+  mixers.push({ id, parts });
+  return `<div class="player-row mixer"><span class="lbl">Play the parts <small>(midi)</small></span>
+    <div class="mix" role="group" aria-label="Parts to hear">${parts.map(p => `<button type="button" class="mixbtn" data-key="${p.key}" aria-pressed="true">${p.name}</button>`).join('')}</div>
+    <div id="${id}-ctl"></div><div id="${id}" hidden></div></div>`;
 }
 function staff(abc, label, opts = {}) {
   const id = 'st' + (++n);
@@ -83,12 +96,9 @@ function practice(s) {
   const own = PLAYER === 'kathrin' ? noWords(fl || tune(s)) : tune(s);
   let h = `<div class="practice${s.recording ? ' rec-only' : ''}">`;
   /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
-  if (!s.recording && PLAYER === 'gal' && s.harmony) {
-    /* Gal: the melody and her harmony together, then her harmony on its own */
-    const harm = tune(s, s.harmony[0].part);
-    h += player(bothVoices(tune(s), harm), 'Play both voices');
-    h += player(harm, 'Play the harmony');
-  } else if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
+  const mx = s.recording ? '' : mixer(s);
+  if (mx) h += mx;
+  else if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
   const links = s.listen.map(l => ['▶ Listen: ' + l.label, l.href]);
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
@@ -128,5 +138,24 @@ for (const t of tunes) {
     sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
     sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }).catch(() => {});
   } else ctl.textContent = 'This browser can’t play the melody.';
+}
+
+for (const m of mixers) {
+  const ctl = document.getElementById(m.id + '-ctl'), row = ctl.closest('.mixer');
+  if (!ABCJS.synth.supportsAudio()) { ctl.textContent = 'This browser can’t play the parts.'; continue; }
+  const sc = new ABCJS.synth.SynthController();
+  sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
+  const load = () => {
+    const on = m.parts.filter(p => row.querySelector(`[data-key="${p.key}"]`).getAttribute('aria-pressed') === 'true');
+    const vis = ABCJS.renderAbc(m.id, combine(on))[0];
+    sc.setTune(vis, false, { chordsOff: true }).catch(() => {});
+  };
+  row.querySelectorAll('.mixbtn').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    if (on && row.querySelectorAll('.mixbtn[aria-pressed="true"]').length === 1) return;   // keep at least one part on
+    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    sc.pause?.(); load();
+  }));
+  load();
 }
 }
