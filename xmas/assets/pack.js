@@ -41,7 +41,7 @@ const tunes = [];
 const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
 /* several parts of one song as one tune, each on its own voice and sound */
-const SOUND = { melody: 0, harmony: 0, flute: 73 };   // both voices on piano, flute on flute
+const SOUND = { melody: 0, harmony: 0, alto: 0, flute: 73 };   // both voices on piano, flute on flute
 function combine(parts) {
   const split = t => { const L = noWords(t).split('\n'), k = L.findIndex(l => /^K:/.test(l)); return [L.slice(0, k + 1), L.slice(k + 1).filter(Boolean)]; };
   const [head] = split(parts[0].abc);
@@ -56,8 +56,8 @@ const ICON = {
   pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5zM20 4v16L8 12z"/></svg>' };
 function mixer(s) {
-  const who = { melody: s.lead === 'gal' ? 'Melody (Gal)' : 'Melody', harmony: s.harmonyBy === 'nathan' ? 'Harmony (Nathan)' : s.harmonyBy === 'gal' ? 'Harmony (Gal)' : 'Harmony', flute: 'Flute' };
-  const parts = ['melody', 'harmony', 'flute'].map(key => ({ key, name: who[key], abc: tune(s, key) })).filter(p => p.abc);
+  const who = { melody: s.lead === 'gal' ? 'Melody (Gal)' : 'Melody', harmony: s.harmonyBy === 'nathan' ? 'Harmony (Nathan)' : s.harmonyBy === 'gal' ? 'Harmony (Gal)' : 'Harmony', alto: 'Alto', flute: 'Flute', ...(s.partNames || {}) };
+  const parts = ['melody', 'harmony', 'alto', 'flute'].map(key => ({ key, name: who[key], abc: tune(s, key) })).filter(p => p.abc);
   if (parts.length < 2) return '';
   const id = 'mx' + (++n);
   mixers.push({ id, parts });
@@ -100,6 +100,7 @@ function part(s) {
     const label = own ? 'Your flute part' : up ? 'Melody <small>(written an octave up so it sits in the flute’s range)</small>' : 'Melody';
     return formLine(s) + staff(noWords(own || tune(s)), label, { flute: true, up });
   }
+  if (PLAYER === 'ronja') return (tune(s, 'alto') ? staff(tune(s, 'alto'), 'Your alto part') : '') + chordSheet(s);
   if (PLAYER === 'andre') {
     return formLine(s) + staff(tune(s), 'Melody, chords and words') + versesText(s, s.versesBelow ? 0 : 1);
   }

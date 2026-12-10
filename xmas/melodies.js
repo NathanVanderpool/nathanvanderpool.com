@@ -63,25 +63,46 @@ w: schlaf in himm- li- scher Ruh, _
 "G"G,2 D,2 B,,2 "D7"D,3 C, A,,2 | "G"G,,12 |]
 w: schlaf _ in himm- li- scher Ruh.
 `,   // Melody
+    // Gal’s soprano (from Nathan's MuseScore file)
     harmony: `
 X:1
 M:6/8
 L:1/16
 Q:3/8=33
 K:G
-"G"B3 c B2 G6 | B3 c B2 G6 |
-w: Stil- _ le Nacht, hei- li- ge Nacht!
-"D"F4 D2 D6 | "G"D4 E2 G6 |
+"G"G4 G2 G6 | G3 G G2 G6 |
+w: Stil- le Nacht, hei- li- ge Nacht!
+"D"A4 A2 A6 | "G"G4 G2 G6 |
 w: Al- les schläft, ein- sam wacht
 "C"G4 G2 c3 c c2 | "G"B3 c B2 G6 |
 w: nur das trau- te hoch- hei- li- ge Paar.
 "C"G4 G2 c3 c c2 | "G"B3 c B2 G6 |
 w: Hol- der Kna- be im lo- cki- gen Haar,
-"D7"F4 F2 A3 B c2 | "G"B6 G4 z2 |
+"D7"A4 A2 A3 B c2 | "G"B6 G4 z2 |
 w: schlaf in himm- li- scher Ruh, _
 "G"G4 G2 "D7"F3 G A2 | "G"G12 |]
 w: schlaf in himm- li- scher Ruh.
-`,   // Gal's harmony (from Nathan's MuseScore file)
+`,
+    // Ronja’s alto
+    alto: `
+X:1
+M:6/8
+L:1/16
+Q:3/8=33
+K:G
+"G"B,3 C B,2 G,6 | B,3 C B,2 G,6 |
+w: Stil- _ le Nacht, hei- li- ge Nacht!
+"D"F4 D2 D6 | "G"D4 E2 D6 |
+w: Al- les schläft, ein- sam wacht
+"C"E4 E2 G3 A G2 | "G"G3 G G2 D6 |
+w: nur das trau- te hoch- hei- li- ge Paar.
+"C"E4 E2 G3 A G2 | "G"G3 E F2 G6 |
+w: Hol- der Kna- be im lo- cki- gen Haar,
+"D7"F4 F2 F3 G A2 | "G"G6 D4 z2 |
+w: schlaf in himm- li- scher Ruh, _
+"G"D4 D2 "D7"D3 D D2 | "G"D12 |]
+w: schlaf in himm- li- scher Ruh.
+`,
     flute: `
 X:1
 M:6/8

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../songbook/assets/fonts.css">
 <link rel="icon" href="../songbook/assets/icons/favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="assets/abcjs-audio.css">
-<link rel="stylesheet" href="assets/pack.css?v=202612101736">
+<link rel="stylesheet" href="assets/pack.css?v=202612101753">
 </head>
 <body class="index">
 <header class="top">
@@ -22,12 +22,13 @@
     <a class="who" href="gal.html"><b>Gal</b><span>guitar and harmony</span><small>Words and chords, every verse, and the harmony lines written out where there are any.</small></a>
     <a class="who" href="kathrin.html"><b>Kathrin</b><span>flute</span><small>The melody written out for flute, with the chords above it. The words are left out so the music stays clear.</small></a>
     <a class="who" href="andre.html"><b>Andre</b><span>piano</span><small>A lead sheet for each song: melody, chords and words.</small></a>
+    <a class="who" href="ronja.html"><b>Ronja</b><span>alto</span><small>Words and chords, every verse, and the alto line written out where there is one.</small></a>
   </div>
   <h2>The set list</h2>
   <ol class="order" id="order"></ol>
 </main>
 <footer>Just for this evening’s players. Please don’t share it further.</footer>
-<script src="songs.js?v=202612101736"></script>
+<script src="songs.js?v=202612101753"></script>
 <script>
 document.getElementById('order').innerHTML = SONGS.map(s => `<li><b>${s.title}</b> <span>${s.key}${s.note ? ' · ' + s.note.split('. ')[0].replace(/\.$/, '') : ''}</span></li>`).join('');
 </script>
