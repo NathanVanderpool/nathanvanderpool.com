@@ -9,6 +9,7 @@ window.SONGS = [
   "credit": "An Agapic Chant, made with Caro and Vivian. From the Chantbook.",
   "note": "",
   "listen": [],
+  "chantbook": "https://chantbook.org/there-is-love.html",
   "recording": "assets/there-is-love.mp3",
   "sections": [
    {
@@ -30,12 +31,8 @@ window.SONGS = [
   "tempo": 49.5,
   "credit": "In 6/8, felt in two. Words: Joseph Mohr (1816). Tune: Franz Xaver Gruber (1818). Public domain.",
   "note": "",
-  "listen": [
-   {
-    "label": "Thomanerchor Leipzig, Christmas Eve vespers 2022",
-    "href": "https://www.youtube.com/watch?v=kHS7ogrBXyo"
-   }
-  ],
+  "listen": [],
+  "chantbook": null,
   "recording": null,
   "sections": [
    {
@@ -92,12 +89,8 @@ window.SONGS = [
   "tempo": 100,
   "credit": "Tune: “Gloria,” France, 18th century. English words from Crown of Jesus Music (London, 1862). Public domain.",
   "note": "Verse, then the Gloria, for each verse.",
-  "listen": [
-   {
-    "label": "Youth chamber choir of the Lutherana Karlsruhe, in German",
-    "href": "https://www.youtube.com/watch?v=Sa2OjTMH31M"
-   }
-  ],
+  "listen": [],
+  "chantbook": null,
   "recording": null,
   "sections": [
    {
@@ -179,6 +172,7 @@ window.SONGS = [
   "credit": "African American spiritual. Public domain.",
   "note": "Gal sings the lead and Nathan the harmony. The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
   "listen": [],
+  "chantbook": null,
   "recording": null,
   "sections": [
    {
@@ -256,12 +250,8 @@ window.SONGS = [
   "tempo": 84,
   "credit": "Words: Johannes Daniel Falk (1816), verses 2 and 3 Heinrich Holzschuher (1829). Tune: Sicilian, “O sanctissima.” Public domain.",
   "note": "Our closing song.",
-  "listen": [
-   {
-    "label": "Noémie Sunnen, soprano",
-    "href": "https://www.youtube.com/watch?v=oEdxjnpJz14"
-   }
-  ],
+  "listen": [],
+  "chantbook": null,
   "recording": null,
   "sections": [
    {

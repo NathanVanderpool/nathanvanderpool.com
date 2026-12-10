@@ -116,6 +116,7 @@ function practice(s) {
   if (mx) h += mx;
   else if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
+  if (s.chantbook) h += `<a class="cb-link" href="${esc(s.chantbook)}" target="_blank" rel="noopener">Open it in the Chantbook ↗</a>`;
   const links = s.listen.map(l => ['▶ Listen: ' + l.label, l.href]);
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
   return h + '</div>';
@@ -128,8 +129,9 @@ document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
     <div class="song-head"><span class="num">${i + 1}</span><h2>${esc(s.title)}</h2>
       <p class="meta">${esc(s.key)} · ${esc(s.time)} · ${s.time === '6/8' ? Math.round(s.tempo / 1.5) + ' bpm, felt in two' : s.tempo + ' bpm'}</p></div>
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
-    ${practice(s)}
-    <div class="part">${part(s)}</div>
+    ${(() => { const pr = practice(s), pt = part(s);
+      /* a short chord sheet sits beside the recording instead of under it */
+      return s.recording && !pt.includes('staff') ? `<div class="side-by-side">${pr}<div class="part">${pt}</div></div>` : `${pr}<div class="part">${pt}</div>`; })()}
     <p class="credit">${esc(s.credit)}</p>
     <p class="print-foot print-only">Secret Chord Collective · song ${i + 1} of ${SONGS.length} · just for this evening’s players</p>
   </section>`).join('');

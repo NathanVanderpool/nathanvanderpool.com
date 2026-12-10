@@ -103,6 +103,11 @@ audio { width: 100%; }
 .verses div { break-inside: avoid; margin: 0 0 12px; }
 .verses b { display: block; font-size: 14px; color: var(--ink-soft); }
 .verses p { margin: 0; }
+.side-by-side { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.side-by-side .practice { margin: 0; }
+.side-by-side .part .sheet { columns: 1; }
+.side-by-side .part .sec { margin-top: 0; }
+.cb-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--rust-ink); }
 .credit { margin: 16px 0 0; font-size: 13px; color: var(--ink-soft); }
 .nopart { margin: 14px 0 0; padding: 8px 12px; border: 2px dashed var(--ink-soft); border-radius: 8px; font-size: 15px; }
 
