@@ -48,6 +48,17 @@ main { max-width: 900px; margin: 0 auto; padding: 8px 20px 24px; }
 .practice h3 { margin: 0; font-size: 13px; text-transform: none; letter-spacing: .04em; color: var(--ink-soft); }
 .player-row { display: grid; gap: 6px; }
 .player-row .lbl { font-weight: 700; font-size: 15px; }
+.mxctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; border-radius: 6px; background: var(--ink); color: var(--kraft-light); }
+.mxctl .mxbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--kraft-light); cursor: pointer; }
+.mxctl .mxbtn:hover { background: var(--rust-ink); }
+.mxctl .mxplay { background: var(--mustard); color: var(--ink); }
+.mxbar { flex: 1 1 160px; height: 10px; border-radius: 5px; background: #5a5148; cursor: pointer; overflow: hidden; }
+.mxfill { height: 100%; width: 0; background: var(--mustard); }
+.mxtime { font-size: 13px; min-width: 2.6em; }
+.mxopt { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+.mxopt select { font: inherit; border-radius: 4px; padding: 2px; }
+.mxmsg { margin: 0; font-size: 14px; color: var(--ink-soft); min-height: 0; }
+.mxmsg:empty { display: none; }
 .hint { font-size: 14px; color: var(--ink-soft); margin-top: -4px; }
 .mix { display: flex; flex-wrap: wrap; gap: 8px; }
 .mixbtn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink-soft);

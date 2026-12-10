@@ -51,6 +51,10 @@ function combine(parts) {
   return out.join('\n');
 }
 const mixers = [];
+const ICON = {
+  play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
+  pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5zM20 4v16L8 12z"/></svg>' };
 function mixer(s) {
   const parts = [['melody', 'Melody'], ['harmony', 'Harmony'], ['flute', 'Flute']].map(([key, name]) => ({ key, name, abc: tune(s, key) })).filter(p => p.abc);
   if (parts.length < 2) return '';
@@ -59,7 +63,16 @@ function mixer(s) {
   return `<div class="player-row mixer"><span class="lbl">Play the parts <small>(midi)</small></span>
     <span class="hint">Tap a part to turn it on or off.</span>
     <div class="mix" role="group" aria-label="Parts to hear">${parts.map(p => `<button type="button" class="mixbtn" data-key="${p.key}" aria-pressed="true">${p.name}</button>`).join('')}</div>
-    <div id="${id}-ctl"></div><div id="${id}" hidden></div></div>`;
+    <div class="mxctl">
+      <button type="button" class="mxbtn mxplay" aria-label="Play">${ICON.play}</button>
+      <button type="button" class="mxbtn" data-act="back" aria-label="Back to the start">${ICON.back}</button>
+      <div class="mxbar" role="slider" aria-label="Position" tabindex="0"><div class="mxfill"></div></div>
+      <span class="mxtime">0:00</span>
+      <label class="mxopt"><input type="checkbox" class="mxloop"> Loop</label>
+      <label class="mxopt">Speed <select class="mxspeed"><option value="1">100%</option><option value="0.85">85%</option><option value="0.7">70%</option><option value="0.5">50%</option></select></label>
+    </div>
+    <p class="mxmsg" aria-live="polite"></p>
+    <div id="${id}" hidden>${parts.map(p => `<div id="${id}-${p.key}"></div>`).join('')}</div></div>`;
 }
 function staff(abc, label, opts = {}) {
   const id = 'st' + (++n);
@@ -141,22 +154,100 @@ for (const t of tunes) {
   } else ctl.textContent = 'This browser can’t play the melody.';
 }
 
+/* The parts player: every part is rendered to its own audio track, and the part buttons only change that
+   track's volume, so muting or unmuting never stops the music. */
+let AC = null;
+const audioCtx = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 for (const m of mixers) {
-  const ctl = document.getElementById(m.id + '-ctl'), row = ctl.closest('.mixer');
-  if (!ABCJS.synth.supportsAudio()) { ctl.textContent = 'This browser can’t play the parts.'; continue; }
-  const sc = new ABCJS.synth.SynthController();
-  sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
-  const load = () => {
-    const on = m.parts.filter(p => row.querySelector(`[data-key="${p.key}"]`).getAttribute('aria-pressed') === 'true');
-    const vis = ABCJS.renderAbc(m.id, combine(on))[0];
-    sc.setTune(vis, false, { chordsOff: true }).catch(() => {});
+  const row = document.getElementById(m.id).closest('.mixer');
+  const q = sel => row.querySelector(sel);
+  const msg = t => { q('.mxmsg').textContent = t || ''; };
+  if (!ABCJS.synth.supportsAudio()) { q('.mxctl').hidden = true; msg('This browser can’t play the parts.'); continue; }
+  const vis = {};
+  for (const p of m.parts) vis[p.key] = ABCJS.renderAbc(`${m.id}-${p.key}`, noWords(p.abc).replace(/\nK:/, `\n%%MIDI program ${SOUND[p.key] ?? 0}\nK:`))[0];
+  const on = k => q(`.mixbtn[data-key="${k}"]`).getAttribute('aria-pressed') === 'true';
+  let rate = 1, buffers = null, length = 0, gains = {}, sources = [], playing = false, offset = 0, startedAt = 0, raf = 0, loading = null;
+
+  async function prepare() {
+    if (buffers) return;
+    if (loading) return loading;
+    msg('Loading the sounds…');
+    loading = (async () => {
+      const ctx = audioCtx(), out = {};
+      let len = 0;
+      for (const p of m.parts) {
+        const s = new ABCJS.synth.CreateSynth();
+        await s.init({ visualObj: vis[p.key], audioContext: ctx, millisecondsPerMeasure: vis[p.key].millisecondsPerMeasure() / rate,
+          options: { program: SOUND[p.key] ?? 0, chordsOff: true } });
+        await s.prime();
+        out[p.key] = s.getAudioBuffer();
+        len = Math.max(len, s.duration - (s.fadeLength || 0) / 1000);
+        if (!gains[p.key]) { gains[p.key] = ctx.createGain(); gains[p.key].connect(ctx.destination); }
+        gains[p.key].gain.value = on(p.key) ? 1 : 0;
+      }
+      buffers = out; length = len; loading = null; msg('');
+    })();
+    return loading;
+  }
+  const pos = () => {
+    if (!playing) return offset;
+    const t = audioCtx().currentTime - startedAt;
+    return q('.mxloop').checked ? t % length : Math.min(t, length);
   };
-  row.querySelectorAll('.mixbtn').forEach(b => b.addEventListener('click', () => {
-    const on = b.getAttribute('aria-pressed') === 'true';
-    if (on && row.querySelectorAll('.mixbtn[aria-pressed="true"]').length === 1) return;   // keep at least one part on
-    b.setAttribute('aria-pressed', on ? 'false' : 'true');
-    sc.pause?.(); load();
+  function draw() {
+    const p = pos();
+    q('.mxfill').style.width = (length ? 100 * p / length : 0) + '%';
+    q('.mxtime').textContent = fmt(p);
+    if (playing && !q('.mxloop').checked && p >= length - 0.01) { stop(); offset = 0; draw(); return; }
+    if (playing) raf = requestAnimationFrame(draw);
+  }
+  function start() {
+    const ctx = audioCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const loop = q('.mxloop').checked;
+    sources = m.parts.map(p => {
+      const src = ctx.createBufferSource();
+      src.buffer = buffers[p.key]; src.loop = loop; src.loopStart = 0; src.loopEnd = length;
+      src.connect(gains[p.key]); src.start(0, Math.min(offset, length - 0.01));
+      return src;
+    });
+    startedAt = ctx.currentTime - offset; playing = true;
+    q('.mxplay').innerHTML = ICON.pause; q('.mxplay').setAttribute('aria-label', 'Pause');
+    cancelAnimationFrame(raf); draw();
+  }
+  function stop() {
+    if (playing) { offset = pos(); sources.forEach(s => { try { s.stop(); } catch (e) {} }); }
+    sources = []; playing = false; cancelAnimationFrame(raf);
+    q('.mxplay').innerHTML = ICON.play; q('.mxplay').setAttribute('aria-label', 'Play');
+  }
+  /* other players on the page stop when this one starts */
+  row.addEventListener('mx-stop', stop);
+  q('.mxplay').addEventListener('click', async () => {
+    if (playing) { stop(); draw(); return; }
+    document.querySelectorAll('.mixer').forEach(r => r !== row && r.dispatchEvent(new Event('mx-stop')));
+    try { await prepare(); start(); } catch (e) { msg('The sounds didn’t load. Check your connection and try again.'); }
+  });
+  q('[data-act="back"]').addEventListener('click', () => { const was = playing; stop(); offset = 0; if (was) start(); draw(); });
+  const seek = x => {
+    if (!length) return;
+    const r = q('.mxbar').getBoundingClientRect(), was = playing;
+    stop(); offset = Math.max(0, Math.min(1, (x - r.left) / r.width)) * length; if (was) start(); draw();
+  };
+  q('.mxbar').addEventListener('click', e => seek(e.clientX));
+  q('.mxloop').addEventListener('change', () => { if (playing) { stop(); start(); } });
+  q('.mxspeed').addEventListener('change', async e => {
+    const was = playing, frac = length ? pos() / length : 0;
+    stop(); rate = +e.target.value; buffers = null;
+    await prepare(); offset = frac * length; draw(); if (was) start();
+  });
+  /* the part buttons: mute and unmute without stopping */
+  row.querySelectorAll('.mixbtn[data-key]').forEach(b => b.addEventListener('click', () => {
+    const now = b.getAttribute('aria-pressed') === 'true';
+    if (now && row.querySelectorAll('.mixbtn[data-key][aria-pressed="true"]').length === 1) return;   // keep one part on
+    b.setAttribute('aria-pressed', now ? 'false' : 'true');
+    const g = gains[b.dataset.key];
+    if (g) g.gain.setTargetAtTime(now ? 0 : 1, audioCtx().currentTime, 0.03);
   }));
-  load();
 }
 }
