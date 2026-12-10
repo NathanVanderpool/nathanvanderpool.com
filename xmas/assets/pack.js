@@ -40,6 +40,13 @@ let n = 0;
 const tunes = [];
 const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
+/* two tunes in the same key and meter as one, with each on its own voice */
+function bothVoices(a, b) {
+  const split = t => { const L = noWords(t).split('\n'), k = L.findIndex(l => /^K:/.test(l)); return [L.slice(0, k + 1), L.slice(k + 1).filter(Boolean)]; };
+  const [head, ma] = split(a), [, mb] = split(b);
+  const hd = head.filter(l => !/^K:/.test(l)), key = head.find(l => /^K:/.test(l));
+  return [...hd, '%%score (1 2)', 'V:1 name=Melody', 'V:2 name=Harmony', key, 'V:1', ...ma, 'V:2', ...mb].join('\n');
+}
 function staff(abc, label, opts = {}) {
   const id = 'st' + (++n);
   tunes.push({ id, abc, opts });
@@ -76,8 +83,12 @@ function practice(s) {
   const own = PLAYER === 'kathrin' ? noWords(fl || tune(s)) : tune(s);
   let h = `<div class="practice${s.recording ? ' rec-only' : ''}">`;
   /* songs with Nathan's own recording don't need a played-back melody: the recording and the sheet music are enough */
-  if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
-  if (!s.recording && PLAYER === 'gal' && s.harmony) s.harmony.forEach(x => { h += player(tune(s, x.part), 'Play ' + x.name.toLowerCase()); });
+  if (!s.recording && PLAYER === 'gal' && s.harmony) {
+    /* Gal: the melody and her harmony together, then her harmony on its own */
+    const harm = tune(s, s.harmony[0].part);
+    h += player(bothVoices(tune(s), harm), 'Play both voices');
+    h += player(harm, 'Play the harmony');
+  } else if (!s.recording) h += player(own, fl ? 'Play your flute part' : 'Play the melody', { flute: PLAYER === 'kathrin', up });
   if (s.recording) h += `<div class="player-row"><span class="lbl">Nathan’s recording</span><audio controls preload="none" src="${esc(s.recording)}"></audio></div>`;
   const links = s.listen.map(l => ['▶ Listen: ' + l.label, l.href]);
   if (links.length) h += `<div class="links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;

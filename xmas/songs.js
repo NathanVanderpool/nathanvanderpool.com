@@ -75,7 +75,13 @@ window.SONGS = [
     ]
    }
   ],
-  "versesBelow": false
+  "versesBelow": false,
+  "harmony": [
+   {
+    "part": "harmony",
+    "name": "Your harmony"
+   }
+  ]
  },
  {
   "slug": "hoert-der-engel",
