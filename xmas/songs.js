@@ -25,7 +25,7 @@ window.SONGS = [
  {
   "slug": "stille-nacht",
   "title": "Stille Nacht, heilige Nacht",
-  "key": "G major",
+  "key": "D major",
   "time": "6/8",
   "tempo": 49.5,
   "credit": "In 6/8, felt in two. Words: Joseph Mohr (1816). Tune: Franz Xaver Gruber (1818). Public domain.",
@@ -42,36 +42,36 @@ window.SONGS = [
     "caption": "verse 1",
     "part": "A",
     "lines": [
-     "[G]Stille Nacht, heilige Nacht!",
-     "[D]Alles schläft, [G]einsam wacht",
-     "[C]nur das traute hoch[G]heilige Paar.",
-     "[C]Holder Knabe im [G]lockigen Haar,",
-     "[D7]schlaf in himmlischer [G]Ruh,",
-     "[G]schlaf in himm[D7]lischer [G]Ruh."
+     "[D]Stille Nacht, heilige Nacht!",
+     "[A]Alles schläft, [D]einsam wacht",
+     "[G]nur das traute hoch[D]heilige Paar.",
+     "[G]Holder Knabe im [D]lockigen Haar,",
+     "[A7]schlaf in himmlischer [D]Ruh,",
+     "[D]schlaf in himm[A7]lischer [D]Ruh."
     ]
    },
    {
     "caption": "verse 2",
     "part": "A",
     "lines": [
-     "[G]Stille Nacht, heilige Nacht!",
-     "[D]Hirten erst [G]kundgemacht",
-     "[C]durch der Engel Hal[G]leluja,",
-     "[C]tönt es laut von [G]fern und nah:",
-     "[D7]Christ, der Retter, ist [G]da!",
-     "[G]Christ, der Ret[D7]ter, ist [G]da!"
+     "[D]Stille Nacht, heilige Nacht!",
+     "[A]Hirten erst [D]kundgemacht",
+     "[G]durch der Engel Hal[D]leluja,",
+     "[G]tönt es laut von [D]fern und nah:",
+     "[A7]Christ, der Retter, ist [D]da!",
+     "[D]Christ, der Ret[A7]ter, ist [D]da!"
     ]
    },
    {
     "caption": "verse 3",
     "part": "A",
     "lines": [
-     "[G]Stille Nacht, heilige Nacht!",
-     "[D]Gottes Sohn, [G]o wie lacht",
-     "[C]Lieb aus deinem [G]göttlichen Mund,",
-     "[C]da uns schlägt die [G]rettende Stund,",
-     "[D7]Christ, in deiner Ge[G]burt,",
-     "[G]Christ, in dei[D7]ner Ge[G]burt."
+     "[D]Stille Nacht, heilige Nacht!",
+     "[A]Gottes Sohn, [D]o wie lacht",
+     "[G]Lieb aus deinem [D]göttlichen Mund,",
+     "[G]da uns schlägt die [D]rettende Stund,",
+     "[A7]Christ, in deiner Ge[D]burt,",
+     "[D]Christ, in dei[A7]ner Ge[D]burt."
     ]
    }
   ],
