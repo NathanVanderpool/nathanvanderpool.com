@@ -41,7 +41,7 @@ const tunes = [];
 const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
 /* several parts of one song as one tune, each on its own voice and sound */
-const SOUND = { melody: 0, harmony: 52, flute: 73 };   // piano, choir, flute
+const SOUND = { melody: 0, harmony: 0, flute: 73 };   // both voices on piano, flute on flute
 function combine(parts) {
   const split = t => { const L = noWords(t).split('\n'), k = L.findIndex(l => /^K:/.test(l)); return [L.slice(0, k + 1), L.slice(k + 1).filter(Boolean)]; };
   const [head] = split(parts[0].abc);
@@ -57,6 +57,7 @@ function mixer(s) {
   const id = 'mx' + (++n);
   mixers.push({ id, parts });
   return `<div class="player-row mixer"><span class="lbl">Play the parts <small>(midi)</small></span>
+    <span class="hint">Tap a part to turn it on or off.</span>
     <div class="mix" role="group" aria-label="Parts to hear">${parts.map(p => `<button type="button" class="mixbtn" data-key="${p.key}" aria-pressed="true">${p.name}</button>`).join('')}</div>
     <div id="${id}-ctl"></div><div id="${id}" hidden></div></div>`;
 }
