@@ -260,15 +260,59 @@ X:1
 M:4/4
 L:1/16
 Q:1/4=84
-K:D
-"D"A8 "G"B8 | "D"A6 G2 F4 G4 | "D"A8 "G"B8 | "D"A6 G2 F4 G4 |
+K:D clef=bass
+"D"A,8 "G"B,8 | "D"A,6 G,2 F,4 G,4 | "D"A,8 "G"B,8 | "D"A,6 G,2 F,4 G,4 |
 w: O du fröh- li- che, _ o du se- li- ge, _
-A8 "A"A8 | "E"B8 c4 d4 | "A"c8 "E"B8 | "A"A12 z4 |
+A,8 "A"A,8 | "E"B,8 C4 D4 | "A"C8 "E"B,8 | "A"A,12 z4 |
+w: gna- den- brin- gen- de Weih- nachts- zeit!
+E,6 F,2 E,4 F,4 | "A7"G,6 A,2 G,8 | "D"F,6 G,2 F,4 G,4 | A,6 B,2 A,8 |
+w: Welt _ ging ver- lo- _ ren, Christ _ ist ge- bo- _ ren:
+D4 C4 "G"B,4 A,4 | "D"D4 B,4 A,4 G,4 | F,8 "A"E,8 | "D"D,12 z4 |]
+w: Freu- e, freu- e dich, _ o _ Chris- ten- heit!
+`,
+    // Gal’s soprano (from Nathan's MuseScore file)
+    harmony: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=84
+K:D
+"D"d8 "G"d8 | "D"d6 B2 A8 | "D"d8 "G"d8 | "D"d6 B2 A8 |
+w: O du fröh- li- che, o du se- li- ge
+d8 "A"c8 | "E"B8 A4 B4 | "A"c8 "E"B8 | "A"c12 z4 |
+w: gna- den- brin- gen- de Weih- nachts- zeit!
+E6 F2 E4 F4 | "A7"G6 A2 G8 | "D"A6 B2 A4 B4 | d8 d8 |
+w: Welt _ ging ver- lo- _ ren, Christ _ ist ge- bo- ren:
+d4 d4 "G"d4 d4 | "D"d4 d4 d8 | d8 "A"c8 | "D"A12 z4 |]
+w: Freu- e, freu- e dich, _ o Chris- ten- heit!
+`,
+    // Ronja’s alto
+    alto: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=84
+K:D
+"D"F8 "G"G8 | "D"F6 G2 F8 | "D"F8 "G"G8 | "D"F6 G2 F8 |
+w: O du fröh- li- che, o du se- li- ge,
+F8 "A"E8 | "E"E8 E4 E4 | "A"E8 "E"E8 | "A"E12 z4 |
 w: gna- den- brin- gen- de Weih- nachts- zeit!
 E6 F2 E4 F4 | "A7"G6 A2 G8 | "D"F6 G2 F4 G4 | A6 B2 A8 |
 w: Welt _ ging ver- lo- _ ren, Christ _ ist ge- bo- _ ren:
-d4 c4 "G"B4 A4 | "D"d4 B4 A4 G4 | F8 "A"E8 | "D"D12 z4 |]
+A4 B4 "G"G4 A4 | "D"A4 G4 F4 G4 | A8 "A"A8 | "D"F12 z4 |]
 w: Freu- e, freu- e dich, _ o _ Chris- ten- heit!
-`,   // Melody
+`,
+    // Kathrin’s flute part (from Nathan's MuseScore file)
+    flute: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=84
+K:D
+"D"z8 "G"z4 f2 g2 | "D"f4 e4 f4 z4 | "D"z8 "G"z4 f2 g2 | "D"a4 g4 f4 z4 |
+z8 "A"z4 f2 g2 | "E"f2 z2 e2 f2 e2 z2 g2 d2 | "A"e8- "E"e8- | "A"e12 z4 |
+e6 f2 e4 f4 | "A7"g6 a2 g8 | "D"z4 d'4 d'4 d'4 | d'4- d'2 b2 a8 |
+d'8- "G"d'8 | "D"d'16 | d'8- "A"d'8 | "D"d'12 z4 |]
+`,
   },
 };

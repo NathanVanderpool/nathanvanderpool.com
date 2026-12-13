@@ -304,6 +304,17 @@ window.SONGS = [
     ]
    }
   ],
-  "versesBelow": false
+  "versesBelow": false,
+  "harmony": [
+   {
+    "part": "harmony",
+    "name": "Your soprano part"
+   }
+  ],
+  "harmonyBy": "gal",
+  "partNames": {
+   "harmony": "Soprano (Gal)",
+   "alto": "Alto (Ronja)"
+  }
  }
 ];
