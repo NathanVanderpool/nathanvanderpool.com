@@ -162,10 +162,14 @@ window.SONGS = [
   "harmony": [
    {
     "part": "harmony",
-    "name": "Your harmony"
+    "name": "Your soprano part"
    }
   ],
-  "harmonyBy": "gal"
+  "harmonyBy": "gal",
+  "partNames": {
+   "harmony": "Soprano (Gal)",
+   "alto": "Alto (Ronja)"
+  }
  },
  {
   "slug": "this-little-light",

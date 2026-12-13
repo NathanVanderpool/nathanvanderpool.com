@@ -136,36 +136,57 @@ w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D,4 "A"E,4 "D"F,4 "G"G,4 | "D"F,8 "A7"E,8 | "D"D,16 |]
 w: in ex- cel- sis De- o! _
 `,   // Melody
+    // Gal’s soprano (from Nathan's MuseScore file)
     harmony: `
 X:1
 M:4/4
 L:1/16
 Q:1/4=100
 K:D
-"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"E4 "D"F4 F4 | "A7"A6 G2 "D"F8 |
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
 w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
-"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"G4 "D"A4 D4 | "A7"D6 C2 "D"D8 |
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
 w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
-"D"F8 "B7"D2 E2 F2 G2 | "Em"E8 "A7"C2 D2 E2 F2 | "D"D8- "G"D4 E4 | "A7"D6 D2 C8 |
-w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
+"D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
+w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
 w: in ex- cel- sis De- o!
-"D"F8 "B7"D2 E2 F2 G2 | "Em"E8 "A7"C2 D2 E2 F2 | "D"D8- "G"D4 E4 | "A7"D6 D2 C8 |
-w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
-"D"D4 "A"E4 "D"F4 "G"G4 | "D"A8- "A7"A8 | "D"A16 |]
+"D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
+w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"A8 "A7"A8- | "D"A16 |]
+w: in ex- cel- sis De- o! _
+`,
+    // Ronja’s alto
+    alto: `
+X:1
+M:4/4
+L:1/16
+Q:1/4=100
+K:D
+"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
+w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
+"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
+w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
+"D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
+w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
+w: in ex- cel- sis De- o!
+"D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
+w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 | "D"D16 |]
 w: in ex- cel- sis De- _ o!
-`,   // Gal's harmony (from Nathan's MuseScore file)
+`,
     flute: `
 X:1
 M:4/4
 L:1/16
 Q:1/4=100
 K:D
-"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"F6 E2 "D"D8 |
-"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"F6 E2 "D"D8 |
-"D"z4 a2 g2 "B7"f2 e2 d4 | "Em"z4 f2 e2 "A7"B4 c4 | "D"z4 d2 e2 "G"f4 g4 | "A7"e16 |
+"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f8 | f4 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
+"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f8 | f4 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
+"D"z4 a2 g2 "B7"f2 z2 d4 | "Em"z4 f2 e2 "A7"d2 z2 e4 | "D"z4 f2 e2 "G"f4 g4 | "A7"e16 |
 "D"d4 "A"e4 "D"f4 "G"g4 | "D"f8 "A7"e8 |
-"D"z4 a2 g2 "B7"f2 e2 d4 | "Em"z4 f2 e2 "A7"B4 c4 | "D"z4 d2 e2 "G"f4 g4 | "A7"e16 |
+"D"z4 a2 g2 "B7"f2 z2 d4 | "Em"z4 f2 e2 "A7"d2 z2 e4 | "D"z4 f2 e2 "G"f4 g4 | "A7"e16 |
 "D"d4 "A"e4 "D"f4 "G"g4 | "D"a8 "A7"g8 | "D"f16 |]
 `,   // Kathrin's flute part: the melody in the verses, a descant over the Gloria
   },
