@@ -135,7 +135,7 @@ document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
   <section class="song" id="${s.slug}">
     <div class="print-brand print-only"><img src="../songbook/assets/scc-logo.jpg" alt=""><div>Secret Songbook · xmas edition · ${esc(WHO)}</div></div>
     <div class="song-head"><span class="num">${i + 1}</span><h2>${esc(s.title)}</h2>
-      <p class="meta">${esc(s.key)} · ${esc(s.time)} · ${s.time === '6/8' ? Math.round(s.tempo / 1.5) + ' bpm, felt in two' : s.tempo + ' bpm'}</p></div>
+      <p class="meta">${esc(s.key)} · ${esc(s.time)} · ${s.time === '6/8' ? Math.round(s.tempo / 1.5) + ' bpm, felt in two' : s.tempo + ' bpm'}${s.score ? `<span class="meta-dl"> · <a class="score-dl" href="${esc(s.score)}" download="${esc(s.scoreName || s.title)}.mscz">MuseScore file ↓</a></span>` : ''}</p></div>
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     ${(() => { const pr = practice(s), pt = part(s);
       /* a short chord sheet sits beside the recording instead of under it */
