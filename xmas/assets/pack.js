@@ -67,7 +67,7 @@ function mixer(s) {
   const id = 'mx' + (++n);
   mixers.push({ id, parts });
   return `<div class="player-row mixer"><span class="lbl">Play the parts <small>(midi)</small></span>
-    <span class="hint">Tap a part to turn it on or off.</span>
+    <span class="hint">Tap a part to turn it on or off. On the sheet music, tap a note to hear it and start from there. On a keyboard, ← and → step through the notes and the space bar plays and stops.</span>
     <div class="mix" role="group" aria-label="Parts to hear">${parts.map(p => `<button type="button" class="mixbtn" data-key="${p.key}" aria-pressed="true">${p.name}</button>`).join('')}</div>
     <div class="mxctl">
       <button type="button" class="mxbtn mxplay" aria-label="Play">${ICON.play}</button>
@@ -144,6 +144,8 @@ document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
     <p class="print-foot print-only">Secret Chord Collective · song ${i + 1} of ${SONGS.length} · just for this evening’s players</p>
   </section>`).join('');
 
+const staves = [];
+let activeStaff = null;
 /* draw the music; players load their sounds only when someone presses play */
 const PROGRAM = { flute: 73, piano: 0 };
 for (const t of tunes) {
@@ -158,9 +160,15 @@ for (const t of tunes) {
   else opts.responsive = 'resize';
   /* tap a note on the sheet to hear it */
   let vis;
-  if (!t.opts.hidden) opts.clickListener = el => tapNote(el, vis);
+  let st = null;
+  opts.selectionColor = '#000000';
+  if (!t.opts.hidden) opts.clickListener = (el, tn, cls, an, drag, ev) => pickNote(st, el, ev);
   vis = ABCJS.renderAbc(t.id, abc, opts)[0];
-  if (!t.opts.hidden) { try { vis.setUpAudio({ chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }); } catch (e) {} continue; }
+  if (!t.opts.hidden) {
+    try { vis.setUpAudio({ chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }); } catch (e) {}
+    st = addStaff(el, vis);
+    continue;
+  }
   const ctl = document.getElementById(t.id + '-ctl');
   if (ABCJS.synth.supportsAudio()) {
     const sc = new ABCJS.synth.SynthController();
@@ -169,14 +177,103 @@ for (const t of tunes) {
   } else ctl.textContent = 'This browser can’t play the melody.';
 }
 
-function tapNote(el, vis) {
-  if (!el || !el.midiPitches || !el.midiPitches.length || !ABCJS.synth.supportsAudio()) return;
+/* Interactive sheet music. Tap a note to hear it and put the cursor there. The right and left arrow keys
+   step to the next and previous note, and the space bar plays and stops from the cursor, in time.
+   While the music plays, each note lights up as it sounds. */
+function addStaff(el, vis) {
+  let all = [];
+  try { all = new ABCJS.TimingCallbacks(vis, {}).noteTimings.filter(e => e.type === 'event' && e.elements && e.elements.length); } catch (e) {}
+  const st = { el, vis, all, notes: all.filter(e => e.midiPitches && e.midiPitches.length), cur: -1, lit: [], section: el.closest('.song') };
+  staves.push(st);
+  return st;
+}
+function light(st, ev) {
+  st.lit.forEach(x => x.classList.remove('abcjs-highlight'));
+  st.lit = ev ? ev.elements.flat() : [];
+  st.lit.forEach(x => x.classList.add('abcjs-highlight'));
+}
+function playPitches(ev, st) {
+  if (!ev || !ev.midiPitches || !ev.midiPitches.length || !ABCJS.synth.supportsAudio()) return;
   const ac = audioCtx();
   ABCJS.synth.registerAudioContext(ac);
   (ac.state === 'suspended' ? ac.resume() : Promise.resolve())
-    .then(() => ABCJS.synth.playEvent(el.midiPitches, el.midiGraceNotePitches, vis.millisecondsPerMeasure()))
+    .then(() => ABCJS.synth.playEvent(ev.midiPitches, ev.midiGraceNotePitches, st.vis.millisecondsPerMeasure()))
     .catch(() => {});
 }
+function selectNote(st, i, sound = true) {
+  if (!st || !st.notes.length) return;
+  i = Math.max(0, Math.min(st.notes.length - 1, i));
+  st.cur = i; activeStaff = st;
+  const ev = st.notes[i], mx = st.section.mx;
+  light(st, ev);
+  if (mx) mx.seekMs(ev.milliseconds);
+  if (sound && !(mx && mx.playing())) playPitches(ev, st);
+}
+function pickNote(st, el, ev) {
+  if (!st || !el) return;
+  const i = st.notes.findIndex(n => n.startChar === el.startChar);
+  if (i >= 0) selectNote(st, i);
+}
+/* called while the music plays: light the note sounding at time ms on every staff of the song */
+function follow(section, ms) {
+  for (const st of staves) {
+    if (st.section !== section) continue;
+    let k = -1;
+    for (let i = 0; i < st.all.length && st.all[i].milliseconds <= ms + 15; i++) k = i;
+    const ev = st.all[k];
+    if (ev && st.lit[0] !== ev.elements.flat()[0]) light(st, ev);
+    const n = st.notes.findIndex(x => x === ev);
+    if (n >= 0) st.cur = n;
+  }
+}
+function unfollow(section) { staves.forEach(st => st.section === section && light(st, st.notes[st.cur])); }
+/* songs without a parts player (There Is Love) still play the written line from the cursor */
+function stepper(st) {
+  let timer = 0, on = false, t0 = 0, from = 0;
+  const api = {
+    playing: () => on,
+    seekMs: ms => { from = ms; },
+    toggle() {
+      if (on) { on = false; clearTimeout(timer); return; }
+      on = true; from = st.notes[Math.max(st.cur, 0)]?.milliseconds || 0; t0 = performance.now() - from;
+      const tick = () => {
+        if (!on) return;
+        const now = performance.now() - t0;
+        const i = st.notes.findIndex(x => x.milliseconds >= now - 30);
+        if (i < 0) { on = false; st.cur = 0; return; }
+        st.cur = i; light(st, st.notes[i]); playPitches(st.notes[i], st);
+        const next = st.notes[i + 1];
+        if (!next) { timer = setTimeout(() => { on = false; }, 600); return; }
+        timer = setTimeout(tick, Math.max(0, next.milliseconds - (performance.now() - t0)));
+      };
+      tick();
+    },
+  };
+  return api;
+}
+function sectionInView() {
+  let best = null, bd = Infinity;
+  document.querySelectorAll('.song').forEach(s => { const r = s.getBoundingClientRect(); const d = r.top <= innerHeight / 3 && r.bottom > innerHeight / 3 ? 0 : Math.abs(r.top); if (d < bd) { bd = d; best = s; } });
+  return best;
+}
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = e.target.tagName;
+  if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+  const section = (activeStaff && activeStaff.section.getBoundingClientRect().bottom > 0 && activeStaff.section.getBoundingClientRect().top < innerHeight) ? activeStaff.section : sectionInView();
+  if (!section) return;
+  const st = activeStaff && activeStaff.section === section ? activeStaff : staves.find(s => s.section === section);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (!st) return;
+    e.preventDefault();
+    selectNote(st, st.cur < 0 ? 0 : st.cur + (e.key === 'ArrowRight' ? 1 : -1));
+  } else if (e.key === ' ' || e.code === 'Space') {
+    if (tag === 'BUTTON' || tag === 'A') return;   // a focused button or link already handles the space bar
+    e.preventDefault();
+    if (!section.mx && st) section.mx = stepper(st);
+    if (section.mx) { if (st) activeStaff = st; section.mx.toggle(); }
+  }
+});
 
 /* The parts player: every part is rendered to its own audio track, and the part buttons only change that
    track's volume, so muting or unmuting never stops the music. */
@@ -219,8 +316,10 @@ for (const m of mixers) {
     const t = audioCtx().currentTime - startedAt;
     return q('.mxloop').checked ? t % length : Math.min(t, length);
   };
+  const section = row.closest('.song');
   function draw() {
     const p = pos();
+    if (playing) follow(section, p * 1000 * rate);
     q('.mxfill').style.width = (length ? 100 * p / length : 0) + '%';
     q('.mxtime').textContent = fmt(p);
     if (playing && !q('.mxloop').checked && p >= length - 0.01) { stop(); offset = 0; draw(); return; }
@@ -247,11 +346,17 @@ for (const m of mixers) {
   }
   /* other players on the page stop when this one starts */
   row.addEventListener('mx-stop', stop);
-  q('.mxplay').addEventListener('click', async () => {
-    if (playing) { stop(); draw(); return; }
+  q('.mxplay').addEventListener('click', toggle);
+  async function toggle() {
+    if (playing) { stop(); draw(); unfollow(section); return; }
     document.querySelectorAll('.mixer').forEach(r => r !== row && r.dispatchEvent(new Event('mx-stop')));
     try { await prepare(); start(); } catch (e) { msg('The sounds didn’t load. Check your connection and try again.'); }
-  });
+  }
+  section.mx = {
+    playing: () => playing,
+    toggle,
+    seekMs(ms) { const was = playing; if (was) stop(); offset = Math.max(0, ms / 1000 / rate); if (length) offset = Math.min(offset, length - 0.01); if (was) start(); draw(); },
+  };
   q('[data-act="back"]').addEventListener('click', () => { const was = playing; stop(); offset = 0; if (was) start(); draw(); });
   const seek = x => {
     if (!length) return;

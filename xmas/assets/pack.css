@@ -87,7 +87,7 @@ audio { width: 100%; }
 .staff-label small { font-weight: 400; color: var(--ink-soft); }
 .staff { background: #fff; border-radius: 8px; padding: 4px 4px 0; margin-top: 6px; }
 .staff svg { display: block; }
-.abcjs-note_selected, .abcjs-highlight { fill: var(--rust-ink); }
+.abcjs-highlight { fill: var(--rust-ink); }
 .staff .abcjs-note { cursor: pointer; }
 
 /* chord sheet */
