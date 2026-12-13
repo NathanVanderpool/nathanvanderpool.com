@@ -16,18 +16,23 @@ if (DE.length) {
 
 /* one line of words with chords: "[F]There is [Bb]love" */
 function chordLine(line) {
+  /* {who} at the start of a line says who sings it */
+  const tag = (line.match(/^\{([^}]+)\}/) || [])[1];
+  if (tag) line = line.slice(tag.length + 2);
   const parts = line.split(/\[([^\]]+)\]/);
   let out = parts[0] ? `<span class="seg"><span class="c"></span><span>${words(parts[0])}</span></span>` : '';
   for (let i = 1; i < parts.length; i += 2) out += `<span class="seg"><span class="c">${esc(chordName(parts[i]))}</span><span>${words(parts[i + 1] || ' ')}</span></span>`;
-  return `<p class="ln">${out}</p>`;
+  return `<p class="ln${tag && tag !== 'All' ? ' solo' : ''}">${out}</p>`;
 }
 const words = t => esc(t).replace(/_{3,}/g, '<span class="hold"></span>') || ' ';
 
 function chordSheet(s) {
-  return '<div class="sheet">' + s.sections.map(sec => `<div class="sec"><span class="chip ${sec.part === 'B' ? 'b' : ''}">${esc(sec.caption)}</span>${sec.lines.map(chordLine).join('')}</div>`).join('') + '</div>';
+  const legend = sec => { const who = sec.lines.map(l => (l.match(/^\{([^}]+)\}/) || [])[1]).find(t => t && t !== 'All');
+    return who ? `<p class="legend"><i>In italics:</i> ${esc(who)} alone. Everyone sings the rest.</p>` : ''; };
+  return '<div class="sheet">' + s.sections.map(sec => `<div class="sec"><span class="chip ${sec.part === 'B' ? 'b' : ''}">${esc(sec.caption)}</span>${legend(sec)}${sec.lines.map(chordLine).join('')}</div>`).join('') + '</div>';
 }
 /* the verses as plain words (for players reading music) */
-const plain = l => l.replace(/\[[^\]]+\]/g, '').replace(/_{3,}/g, '').replace(/\s+/g, ' ').trim();
+const plain = l => l.replace(/^\{([^}]+)\}/, '($1) ').replace(/\[[^\]]+\]/g, '').replace(/_{3,}/g, '').replace(/\s+/g, ' ').trim();
 function versesText(s, fromVerse) {
   const vs = s.sections.filter(x => x.part === 'A').slice(fromVerse);
   if (!vs.length) return '';
@@ -41,7 +46,7 @@ const tunes = [];
 const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
 /* several parts of one song as one tune, each on its own voice and sound */
-const SOUND = { melody: 0, harmony: 0, alto: 0, flute: 73 };   // both voices on piano, flute on flute
+const SOUND = { melody: 0, soprano: 0, harmony: 0, alto: 0, flute: 73 };   // both voices on piano, flute on flute
 function combine(parts) {
   const split = t => { const L = noWords(t).split('\n'), k = L.findIndex(l => /^K:/.test(l)); return [L.slice(0, k + 1), L.slice(k + 1).filter(Boolean)]; };
   const [head] = split(parts[0].abc);
@@ -57,7 +62,7 @@ const ICON = {
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h2v16H5zM20 4v16L8 12z"/></svg>' };
 function mixer(s) {
   const who = { melody: s.lead === 'gal' ? 'Melody (Gal)' : 'Melody', harmony: s.harmonyBy === 'nathan' ? 'Harmony (Nathan)' : s.harmonyBy === 'gal' ? 'Harmony (Gal)' : 'Harmony', alto: 'Alto', flute: 'Flute', ...(s.partNames || {}) };
-  const parts = ['melody', 'harmony', 'alto', 'flute'].map(key => ({ key, name: who[key], abc: tune(s, key) })).filter(p => p.abc);
+  const parts = ['melody', 'soprano', 'harmony', 'alto', 'flute'].map(key => ({ key, name: who[key], abc: tune(s, key) })).filter(p => p.abc);
   if (parts.length < 2) return '';
   const id = 'mx' + (++n);
   mixers.push({ id, parts });
@@ -87,6 +92,8 @@ function player(abc, label, opts = {}) {
 }
 
 function part(s) {
+  const own = s.own?.[PLAYER];   // songs that say outright who sings which line
+  if (own && tune(s, own[0])) return staff(tune(s, own[0]), own[1]) + chordSheet(s);
   const verseCount = s.sections.filter(x => x.part === 'A').length;
   if (PLAYER === 'nathan') return (s.harmonyBy === 'nathan' ? staff(tune(s, 'harmony'), 'Your harmony') : '') + chordSheet(s);
   if (PLAYER === 'gal') {

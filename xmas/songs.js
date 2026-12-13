@@ -178,7 +178,7 @@ window.SONGS = [
   "time": "4/4",
   "tempo": 96,
   "credit": "African American spiritual. Public domain.",
-  "note": "Gal sings the lead and Nathan the harmony. The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
+  "note": "Ronja sings the lead, Gal the soprano and Nathan the tenor. On the bushel verse, Ronja and Nathan sing “Hide it under a bushel? No!” alone, and everyone comes back in on “I’m gonna let it shine.” The candlelight is passed around while we sing. Keep going, verse after verse, until every candle is lit.",
   "listen": [],
   "chantbook": null,
   "recording": null,
@@ -193,7 +193,7 @@ window.SONGS = [
      "I’m gonna let it [G]shine,",
      "[G]This little light of mine,",
      "I’m gonna let it shine.",
-     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[Em]Let it [G]shine, [C]let it [A]shine,",
      "[D7]let it [G]shine. [C]  [G]"
     ]
    },
@@ -207,7 +207,7 @@ window.SONGS = [
      "I’m gonna let it [G]shine,",
      "[G]Everywhere I go,",
      "I’m gonna let it shine.",
-     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[Em]Let it [G]shine, [C]let it [A]shine,",
      "[D7]let it [G]shine. [C]  [G]"
     ]
    },
@@ -215,13 +215,13 @@ window.SONGS = [
     "caption": "bushel",
     "part": "A",
     "lines": [
-     "[G]Hide it under a bushel? No!",
-     "I’m gonna let it [G7]shine,",
-     "[C]Hide it under a bushel? No!",
-     "I’m gonna let it [G]shine,",
-     "[G]Hide it under a bushel? No!",
-     "I’m gonna let it shine.",
-     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "{Ronja + Nathan}[G]Hide it under a bushel? No!",
+     "{All}I’m gonna let it [G7]shine,",
+     "{Ronja + Nathan}[C]Hide it under a bushel? No!",
+     "{All}I’m gonna let it [G]shine,",
+     "{Ronja + Nathan}[G]Hide it under a bushel? No!",
+     "{All}I’m gonna let it shine.",
+     "[Em]Let it [G]shine, [C]let it [A]shine,",
      "[D7]let it [G]shine. [C]  [G]"
     ]
    },
@@ -235,20 +235,31 @@ window.SONGS = [
      "I’m gonna let it [G]shine,",
      "[G]This little light of mine,",
      "I’m gonna let it shine.",
-     "[Em]Let it [G]shine, [C]let it [Am]shine,",
+     "[Em]Let it [G]shine, [C]let it [A]shine,",
      "[D7]let it [G]shine. [C]  [G]"
     ]
    }
   ],
   "versesBelow": false,
-  "harmony": [
-   {
-    "part": "harmony",
-    "name": "Your harmony"
-   }
-  ],
-  "harmonyBy": "nathan",
-  "lead": "gal"
+  "own": {
+   "ronja": [
+    "melody",
+    "You sing the lead"
+   ],
+   "gal": [
+    "soprano",
+    "Your soprano part"
+   ],
+   "nathan": [
+    "harmony",
+    "Your tenor part"
+   ]
+  },
+  "partNames": {
+   "melody": "Melody (Ronja)",
+   "soprano": "Soprano (Gal)",
+   "harmony": "Tenor (Nathan)"
+  }
  },
  {
   "slug": "o-du-froehliche",

@@ -108,6 +108,8 @@ audio { width: 100%; }
 .side-by-side .part .sheet { columns: 1; }
 .side-by-side .part .sec { margin-top: 0; }
 .cb-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--rust-ink); }
+.ln.solo { font-style: italic; color: var(--rust-ink); }
+.legend { margin: 2px 0 6px; font-size: 13px; color: var(--ink-soft); }
 .credit { margin: 16px 0 0; font-size: 13px; color: var(--ink-soft); }
 .nopart { margin: 14px 0 0; padding: 8px 12px; border: 2px dashed var(--ink-soft); border-radius: 8px; font-size: 15px; }
 
@@ -172,6 +174,7 @@ footer { max-width: 900px; margin: 0 auto; padding: 10px 20px 40px; font-size: 1
   .part:has(.sheet) .staff-wrap { width: 74%; margin: 0 auto; }
   .part:has(.staff) .chip { font-size: 8.5pt; }
   .verses { columns: 3; font-size: 9.5pt; margin-top: 3mm; }
+  .legend { font-size: 7.5pt; margin: 0 0 1mm; }
   .credit { text-align: center; font-size: 8.5pt; color: var(--soft); margin-top: 3mm; }
   .print-foot { text-align: center; font-size: 8pt; color: var(--soft); letter-spacing: .06em; margin: 1.5mm 0 0; }
   a { color: inherit; text-decoration: none; }
