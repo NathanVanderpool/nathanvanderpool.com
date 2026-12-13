@@ -156,14 +156,26 @@ for (const t of tunes) {
   if (t.opts.up) opts.visualTranspose = 12;
   if (narrow) Object.assign(opts, { scale: 0.82, staffwidth: Math.round((w - 84) / 0.82), wrap: { minSpacing: 1.8, maxSpacing: 2.7, preferredMeasuresPerLine: 2 } });
   else opts.responsive = 'resize';
-  const vis = ABCJS.renderAbc(t.id, abc, opts)[0];
-  if (!t.opts.hidden) continue;
+  /* tap a note on the sheet to hear it */
+  let vis;
+  if (!t.opts.hidden) opts.clickListener = el => tapNote(el, vis);
+  vis = ABCJS.renderAbc(t.id, abc, opts)[0];
+  if (!t.opts.hidden) { try { vis.setUpAudio({ chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }); } catch (e) {} continue; }
   const ctl = document.getElementById(t.id + '-ctl');
   if (ABCJS.synth.supportsAudio()) {
     const sc = new ABCJS.synth.SynthController();
     sc.load(ctl, null, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
     sc.setTune(vis, false, { program: t.opts.flute ? PROGRAM.flute : PROGRAM.piano, chordsOff: true, midiTranspose: t.opts.up ? 12 : 0 }).catch(() => {});
   } else ctl.textContent = 'This browser can’t play the melody.';
+}
+
+function tapNote(el, vis) {
+  if (!el || !el.midiPitches || !el.midiPitches.length || !ABCJS.synth.supportsAudio()) return;
+  const ac = audioCtx();
+  ABCJS.synth.registerAudioContext(ac);
+  (ac.state === 'suspended' ? ac.resume() : Promise.resolve())
+    .then(() => ABCJS.synth.playEvent(el.midiPitches, el.midiGraceNotePitches, vis.millisecondsPerMeasure()))
+    .catch(() => {});
 }
 
 /* The parts player: every part is rendered to its own audio track, and the part buttons only change that
