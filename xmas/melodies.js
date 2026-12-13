@@ -126,15 +126,17 @@ L:1/16
 Q:1/4=100
 K:D clef=bass
 "D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,8 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
+w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
 "D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,8 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
+w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
 "D"A,8 "B7"B,2 A,2 G,2 F,2 | "Em"G,8 "A7"A,2 G,2 F,2 E,2 | "D"F,8 "G"G,2 F,2 E,2 D,2 | "A7"E,6 A,,2 A,,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D,4 "A"E,4 "D"F,4 "G"G,4 | "D"F,8 "A7"E,8 |
-w: in ex- cel- sis De- o!
+w: in ex- cel- sis De- o
 "D"A,8 "B7"B,2 A,2 G,2 F,2 | "Em"G,8 "A7"A,2 G,2 F,2 E,2 | "D"F,8 "G"G,2 F,2 E,2 D,2 | "A7"E,6 A,,2 A,,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D,4 "A"E,4 "D"F,4 "G"G,4 | "D"F,8 "A7"E,8 | "D"D,16 |]
-w: in ex- cel- sis De- o! _
+w: in ex- cel- sis De- _ o
 `,   // Melody
     // Gal’s soprano (from Nathan's MuseScore file)
     harmony: `
@@ -150,11 +152,11 @@ w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
 "D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
-w: in ex- cel- sis De- o!
+w: in ex- cel- sis De- o
 "D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
-"D"D4 "A"E4 "D"F4 "G"G4 | "D"A8 "A7"A8- | "D"A16 |]
-w: in ex- cel- sis De- o! _
+"D"D4 "A"E4 "D"F4 "G"G4 | "D"A8- "A7"A8 | "D"A16 |]
+w: in ex- cel- sis De- _ o
 `,
     // Ronja’s alto
     alto: `
@@ -170,11 +172,11 @@ w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
 "D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
-w: in ex- cel- sis De- o!
+w: in ex- cel- sis De- o
 "D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 | "D"D16 |]
-w: in ex- cel- sis De- _ o!
+w: in ex- cel- sis De- _ o
 `,
     flute: `
 X:1
@@ -199,12 +201,12 @@ M:4/4
 L:1/16
 Q:1/4=96
 K:G
-"G"D4 D2 D2 D2 E2- E2 G2- | G16 | B4 B2 A2 B2 A4 "G7"G2- | G16 |
+"G"D4 D2 D2 D2 E2- E2 G2- | G12 z4 | B4 B2 A2 B2 A4 "G7"G2- | G12 z4 |
 w: This lit- tle light of _ mine, _ I’m gon- na let it shine, _
-"C"E4 E2 E2 E2 F4 G2- | G16 | G4 G2 E2 G2 E4 "G"E2 | D16 |
+"C"E4 E2 E2 E2 F4 G2- | G12 z4 | G4 G2 E2 G2 E4 "G"E2 | D12 z4 |
 w: This lit- tle light of mine, _ I’m gon- na let it shine, _
-"G"D4 D2 D2 D2 E2- E2 G2- | G16 | B4 B2 A2 B2 A4 G2- | G4 z4 "Em"G2 G2- G2 "G"A2 |
-w: This lit- tle light of _ mine, _ I’m gon- na let it shine. _ Let it _ shine,
+"G"D4 D2 D2 D2 E2- E2 G2- | G12 z4 | B4 B2 A2 B2 A4 G2- | G4 z4 "Em"G2 G2- G2 "G"A2 |
+w: This lit- tle light of _ mine, _ I’m gon- na let it shine. _ Let it _ shine
 B4 z4 "C"B2 B2- B2 "A"A2- | A4 z4 "D7"B2 A2- A2 "G"G2- | G8- "C"G6- "G"G2 | z16 |]
 w: _ let it _ shine, _ let it _ shine _ _ _
 `,
@@ -215,13 +217,13 @@ M:4/4
 L:1/16
 Q:1/4=96
 K:G
-"G"G4 G2 G2 G2 A2- A2 B2- | B16 | d4 d2 c2 d2 c4 "G7"B2- | B16 |
+"G"G4 G2 G2 G2 A2- A2 B2- | B12 z4 | d4 d2 c2 d2 c4 "G7"B2- | B12 z4 |
 w: This lit- tle light of _ mine, _ I’m gon- na let it shine, _
-"C"G4 G2 G2 G2 A4 c2- | c16 | c4 c2 c2 c2 c4 "G"B2- | B16 |
+"C"G4 G2 G2 G2 A4 c2- | c12 z4 | c4 c2 c2 c2 c4 "G"B2- | B12 z4 |
 w: This lit- tle light of mine, _ I’m gon- na let it shine, _
-"G"G4 G2 G2 G2 A2- A2 B2- | B16 | d4 d2 c2 d2 c4 B2- | B4 z4 "Em"G2 G2- G2 "G"A2 |
+"G"G4 G2 G2 G2 A2- A2 B2- | B12 z4 | d4 d2 c2 d2 c4 B2- | B4 z4 "Em"B2 B2- B2 "G"d2- |
 w: This lit- tle light of _ mine, _ I’m gon- na let it shine. _ Let it _ shine,
-B4 z4 "C"B2 B2- B2 "A"^c2- | ^c4 z4 "D7"d2 =c2- c2 "G"B2- | B8- "C"B6- "G"B2 | z16 |]
+d4 z4 "C"d2 d2- d2 "A"^c2- | ^c4 z4 "D7"d2 =c2- c2 "G"B2- | B8- "C"B6- "G"B2 | z16 |]
 w: _ let it _ shine, _ let it _ shine _ _ _
 `,
     // Nathan’s tenor
@@ -231,14 +233,14 @@ M:4/4
 L:1/16
 Q:1/4=96
 K:G clef=bass
-"G"B,4 B,2 C2 B,2 C2- C2 B,2- | B,16 | B,4 B,2 C2 B,2 C4 "G7"B,2- | B,16 |
+"G"B,4 B,2 B,2 B,2 C2- C2 B,2- | B,12 z4 | B,4 B,2 C2 B,2 C4 "G7"B,2- | B,12 z4 |
 w: This lit- tle light of _ mine, _ I’m gon- na let it shine, _
-"C"C4 C2 C2 C2 D4 E2- | E16 | E4 E2 C2 C2 A,4 "G"G,2 | B,16 |
+"C"C4 C2 C2 C2 D4 E2- | E12 z4 | E4 E2 C2 C2 A,4 "G"G,2 | B,12 z4 |
 w: This lit- tle light of mine, _ I’m gon- na let it shine, _
-"G"B,4 B,2 C2 B,2 C2- C2 B,2- | B,16 | B,4 B,2 C2 B,2 C4 D2- | D4 z4 "Em"B,2 B,2- B,2 "G"D2- |
+"G"B,4 B,2 B,2 B,2 C2- C2 B,2- | B,12 z4 | B,4 B,2 C2 B,2 C4 D2- | D4 z4 "Em"B,2 B,2- B,2 "G"D2- |
 w: This lit- tle light of _ mine, _ I’m gon- na let it shine. _ Let it _ shine,
-D4 z4 "C"D2 D2- D2 "A"E2- | E4 z4 "D7"D2 D4 "G"D2- | D4 B,4- "C"B,6- "G"B,2 | z16 |]
-w: _ let it _ shine, _ let it shine _ _ _ _
+D4 z4 "C"D2 D2- D2 "A"E2- | E4 z4 "D7"D2 D4 "G"D2- | D4 B,4- "C"B,4 G,2- "G"G,2 | z16 |]
+w: _ let it _ shine, _ let it shine _ _ _ _ _
 `,
     // Kathrin’s flute part (from Nathan's MuseScore file)
     flute: `

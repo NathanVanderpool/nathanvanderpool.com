@@ -140,7 +140,7 @@ document.getElementById('songs').innerHTML = SONGS.map((s, i) => `
     ${(() => { const pr = practice(s), pt = part(s);
       /* a short chord sheet sits beside the recording instead of under it */
       return s.recording && !pt.includes('staff') ? `<div class="side-by-side">${pr}<div class="part">${pt}</div></div>` : `${pr}<div class="part">${pt}</div>`; })()}
-    <p class="credit">${esc(s.credit)}</p>
+    <p class="credit">${esc(s.credit)}${s.score ? ` <a class="score-dl" href="${esc(s.score)}" download="${esc(s.scoreName || s.title)}.mscz">MuseScore file ↓</a>` : ''}</p>
     <p class="print-foot print-only">Secret Chord Collective · song ${i + 1} of ${SONGS.length} · just for this evening’s players</p>
   </section>`).join('');
 
