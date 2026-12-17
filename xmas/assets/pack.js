@@ -7,7 +7,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const chordName = c => c.replace(/^([A-G])b/, '$1♭').replace(/^([A-G])#/, '$1♯');
 
 /* German verses for Hört der Engel, if they've been filled in (hoert-der-engel-de.js) */
-const DE = (window.DE_VERSES || []).filter(v => v && v.length);
+const DE = (window.DE_VERSES || []).filter(v => v && v.length && !v.some(l => l.includes('…')));   // a verse with … in it isn't filled in yet
 if (DE.length) {
   const s = SONGS.find(x => x.slug === 'hoert-der-engel'), gloria = s.sections.find(x => x.part === 'B');
   s.sections = DE.flatMap((lines, i) => [{ caption: 'Strophe ' + (i + 1), part: 'A', lines }, { caption: 'Gloria', part: 'B', lines: gloria.lines }]);
