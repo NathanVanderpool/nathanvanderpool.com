@@ -1,5 +1,5 @@
-/* Angels We Have Heard on High (Hört, der Engel helle Lieder): German verses, if you want them.
-   Words: Otto Abel (1954), used with permission for this evening's players only.
+/* Hört der Engel helle Lieder: the German verses for "Angels We Have Heard on High".
+   Words: Otto Abel (1954), used by permission.
 
    HOW TO FILL THIS IN
    Each verse is four lines. Each line keeps its chords in [brackets]; put each chord
@@ -8,8 +8,9 @@
    Leave the list empty (DE_VERSES = []) and the page shows the English verses instead.
 
    Line 1 and 3 of each verse:  [D] ... [F#m] ... [A7] ... [D] ...
-   Line 2 and 4 of each verse:  [A] ... [D] ... [A7] ... [D] ...
-   The Gloria stays as it is. Once filled in, every player's book shows the German verses.
+   Line 2 and 4 of each verse:  ...[A] ... [D] ... [A7] ... [D] ...   (the first syllable comes before the A)
+   The Gloria stays as it is. Once filled in, every player's book shows the German verses and the German
+   title, and the English words under the notes come off. Tell Claude when it's done, so the PDFs get rebuilt.
 */
 window.DE_VERSES = [
   // Strophe 1

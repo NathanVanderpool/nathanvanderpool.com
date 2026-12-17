@@ -11,7 +11,9 @@ const DE = (window.DE_VERSES || []).filter(v => v && v.length);
 if (DE.length) {
   const s = SONGS.find(x => x.slug === 'hoert-der-engel'), gloria = s.sections.find(x => x.part === 'B');
   s.sections = DE.flatMap((lines, i) => [{ caption: 'Strophe ' + (i + 1), part: 'A', lines }, { caption: 'Gloria', part: 'B', lines: gloria.lines }]);
-  s.credit = 'Tune: “Gloria,” France, 18th century. German words: Otto Abel (1954), used with permission for this evening’s players only.';
+  s.title = 'Hört der Engel helle Lieder';
+  s.credit = 'Words: Otto Abel (1954), used by permission · Music: trad. French carol “Les Anges dans nos campagnes” · Arr. Nathan Vanderpool';
+  s.noStaffWords = true;   // the English words under the notes come off; the German verses are printed below
 }
 
 /* one line of words with chords: "[F]There is [Bb]love" */
@@ -43,7 +45,7 @@ const formLine = s => `<p class="form"><b>Order:</b> ${s.sections.map(x => esc(x
 /* sheet music + a player for it */
 let n = 0;
 const tunes = [];
-const tune = (s, part = 'melody') => (window.MELODIES?.[s.slug]?.[part] || '').trim();
+const tune = (s, part = 'melody') => { const t = (window.MELODIES?.[s.slug]?.[part] || '').trim(); return s.noStaffWords ? t.replace(/^w:.*\n?/mg, '') : t; };
 const noWords = abc => abc.split('\n').filter(l => !/^w:/.test(l)).join('\n');
 /* several parts of one song as one tune, each on its own voice and sound */
 const SOUND = { melody: 0, soprano: 0, harmony: 0, alto: 0, flute: 73 };   // both voices on piano, flute on flute
