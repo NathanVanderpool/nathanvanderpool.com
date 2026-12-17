@@ -15,7 +15,7 @@
 window.DE_VERSES = [
   // Strophe 1
   // ['[D]… Hört der [F#m]… Engel [A7]… helle [D]… Lieder',
-  //  '[A]… Klingen das [D]… weite [A7]… feld [D]… entlang',
-  //  '[D]… und die [F#m]… Bergen [A7]… hallen [D]… wieder',
-  //  '[A]… von des [D]… Himmels [A7]… Lob - [D]… gesang'],
+  //  '[A]… Klingen das [D]… weite [A7]… Feld [D]… entlang',
+  //  '[D]… und die [F#m]… Berge [A7]… hallen [D]… wider',
+  //  '[A]… von des [D]… Himmels [A7]… Lob [D]… gesang'],
 ];
