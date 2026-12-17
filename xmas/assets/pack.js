@@ -194,7 +194,7 @@ function light(st, ev) {
 }
 function playPitches(ev, st) {
   if (!ev || !ev.midiPitches || !ev.midiPitches.length || !ABCJS.synth.supportsAudio()) return;
-  const ac = audioCtx();
+  const ac = unlockAudio();
   ABCJS.synth.registerAudioContext(ac);
   (ac.state === 'suspended' ? ac.resume() : Promise.resolve())
     .then(() => ABCJS.synth.playEvent(ev.midiPitches, ev.midiGraceNotePitches, st.vis.millisecondsPerMeasure()))
@@ -279,6 +279,19 @@ document.addEventListener('keydown', e => {
    track's volume, so muting or unmuting never stops the music. */
 let AC = null;
 const audioCtx = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+/* iPhones only allow sound that starts right inside a tap, and they mute web audio when the ring/silent
+   switch is on. So on every tap that should make sound: tell Safari this is music (plays through the silent
+   switch, Safari 17 and newer), wake the audio, and play a moment of silence before anything slow happens. */
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  const ctx = audioCtx();
+  try {
+    if (ctx.state !== 'running') ctx.resume();
+    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+    s.buffer = b; s.connect(ctx.destination); s.start(0);
+  } catch (e) {}
+  return ctx;
+}
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 for (const m of mixers) {
   const row = document.getElementById(m.id).closest('.mixer');
@@ -349,6 +362,7 @@ for (const m of mixers) {
   q('.mxplay').addEventListener('click', toggle);
   async function toggle() {
     if (playing) { stop(); draw(); unfollow(section); return; }
+    unlockAudio();
     document.querySelectorAll('.mixer').forEach(r => r !== row && r.dispatchEvent(new Event('mx-stop')));
     try { await prepare(); start(); } catch (e) { msg('The sounds didn’t load. Check your connection and try again.'); }
   }
