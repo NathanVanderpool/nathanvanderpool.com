@@ -297,7 +297,7 @@ for (const m of mixers) {
   const row = document.getElementById(m.id).closest('.mixer');
   const q = sel => row.querySelector(sel);
   const msg = t => { q('.mxmsg').textContent = t || ''; };
-  if (!ABCJS.synth.supportsAudio()) { q('.mxctl').hidden = true; msg('This browser can’t play the parts.'); continue; }
+  if (!ABCJS.synth.supportsAudio()) { q('.mxctl').hidden = true; msg(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'This iPhone isn’t letting the page play sound. That usually means Lockdown Mode is on. To fix it for this page only: tap the page menu at the bottom (or aA at the top), choose Website Settings, and turn Lockdown Mode off for this site. Then reload.' : 'This browser can’t play the parts.'); continue; }
   const vis = {};
   for (const p of m.parts) vis[p.key] = ABCJS.renderAbc(`${m.id}-${p.key}`, noWords(p.abc).replace(/\nK:/, `\n%%MIDI program ${SOUND[p.key] ?? 0}\nK:`))[0];
   const on = k => q(`.mixbtn[data-key="${k}"]`).getAttribute('aria-pressed') === 'true';
