@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../songbook/assets/fonts.css">
 <link rel="icon" href="../songbook/assets/icons/favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="assets/abcjs-audio.css">
-<link rel="stylesheet" href="assets/pack.css?v=202612190926">
+<link rel="stylesheet" href="assets/pack.css?v=202612190927">
 </head>
 <body class="index">
 <header class="top">
@@ -22,13 +22,13 @@
     <a class="who" href="gal.html"><b>Gal</b><span>soprano</span><small>Please learn the vocal lines written out for you. The chords are there too, so guitar is an optional add-on if you feel like it.</small></a>
     <a class="who" href="ronja.html"><b>Ronja</b><span>alto</span><small>Please learn the vocal lines written out for you. The chords are there too, so guitar is an optional add-on if you feel like it.</small></a>
     <a class="who" href="nathan.html"><b>Nathan</b><span>guitar and voice</span><small>Words and chords, every verse.</small></a>
-    <a class="who" href="andre.html"><b>Andrea</b><span>piano</span><small>A lead sheet for each song: melody, chords and words.</small></a>
+    <a class="who" href="andre.html"><b>Andre</b><span>piano</span><small>A lead sheet for each song: melody, chords and words.</small></a>
   </div>
   <h2>The set list</h2>
   <ol class="order" id="order"></ol>
 </main>
 <footer>Just for this evening’s players. Please don’t share it further.</footer>
-<script src="songs.js?v=202612190926"></script>
+<script src="songs.js?v=202612190927"></script>
 <script>
 document.getElementById('order').innerHTML = SONGS.map(s => `<li><b>${s.title}</b> <span>${s.key}${s.note ? ' · ' + s.note.split('. ')[0].replace(/\.$/, '') : ''}</span></li>`).join('');
 </script>
