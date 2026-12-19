@@ -22,8 +22,17 @@ function chordLine(line) {
   const tag = (line.match(/^\{([^}]+)\}/) || [])[1];
   if (tag) line = line.slice(tag.length + 2);
   const parts = line.split(/\[([^\]]+)\]/);
-  let out = parts[0] ? `<span class="seg"><span class="c"></span><span>${words(parts[0])}</span></span>` : '';
-  for (let i = 1; i < parts.length; i += 2) out += `<span class="seg"><span class="c">${esc(chordName(parts[i]))}</span><span>${words(parts[i + 1] || ' ')}</span></span>`;
+  const segs = [];
+  if (parts[0]) segs.push(['', parts[0]]);
+  for (let i = 1; i < parts.length; i += 2) segs.push([chordName(parts[i]), parts[i + 1] || ' ']);
+  /* a chord in the middle of a word ("er[D]rungen") keeps the word in one piece, so the line never breaks inside it */
+  let out = '', open = false;
+  segs.forEach(([c, t], k) => {
+    const joinNext = k < segs.length - 1 && !/\s$/.test(t);
+    if (joinNext && !open) { out += '<span class="wd">'; open = true; }
+    out += `<span class="seg"><span class="c">${esc(c)}</span><span>${words(t)}</span></span>`;
+    if (!joinNext && open) { out += '</span>'; open = false; }
+  });
   return `<p class="ln${tag && tag !== 'All' ? ' solo' : ''}">${out}</p>`;
 }
 const words = t => esc(t).replace(/_{3,}/g, '<span class="hold"></span>') || ' ';

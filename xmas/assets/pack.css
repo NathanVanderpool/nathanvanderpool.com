@@ -95,6 +95,7 @@ audio { width: 100%; }
 .chip { display: inline-block; padding: 1px 10px; border-radius: 4px; background: var(--mustard); font-size: 17px; margin-bottom: 4px; }
 .chip.b { background: var(--rust); }
 .ln { margin: 0 0 6px; font-size: 21px; line-height: 1.15; }
+.wd { display: inline-block; white-space: nowrap; }
 .seg { display: inline-flex; flex-direction: column; vertical-align: bottom; white-space: pre; }
 .seg .c { font-weight: 700; color: var(--rust-ink); font-size: .8em; min-height: 1.2em; padding-right: .35em; }
 .hold { display: inline-block; width: 2.6em; border-bottom: 2px solid var(--ink-soft); margin: 0 .1em .3em; }

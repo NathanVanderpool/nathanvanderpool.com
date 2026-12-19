@@ -23,7 +23,7 @@ window.DE_VERSES = [
     '[D]Hirten [F#m]warum [A7]wird ge[D]sungen?',
     'Sag [A]mir [D]doch eures [A7]Jubels [D]Grund',
     '[D]Welch ein [F#m]Sieg ward [A7]denn er[D]rungen, den',
-    'uns [A]die [D]Chöre [A7]machen [D]Kund',
+    'uns [A]die [D]Chöre [A7]machen [D]kund',
   ],
   [ // Strophe 3
     '[D]Sie ver[F#m]kunden [A7]uns mit [D]Schalle,',
