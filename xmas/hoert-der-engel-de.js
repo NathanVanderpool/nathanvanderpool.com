@@ -15,20 +15,20 @@
 window.DE_VERSES = [
   [ // Strophe 1
     '[D]Hört der [F#m]Engel [A7]helle [D]Lieder',
-    '[A]Klingen das [D]weite [A7]Feld [D]entlang',
-    '[D]und die [F#m]Berge [A7]hallen [D]wider',
-    '[A]von des [D]Himmels [A7]Lob [D]gesang',
+    'klingen [A]das [D]weite [A7]Feld ent[D]lang',
+    '[D]Und die [F#m]Berge [A7]hallen [D]wider',
+    'von [A]des [D]Himmels [A7]Lobge[D]sang',
   ],
   [ // Strophe 2
-    '[D]… [F#m]… [A7]… [D]…',
-    '…[A]… [D]… [A7]… [D]…',
-    '[D]… [F#m]… [A7]… [D]…',
-    '…[A]… [D]… [A7]… [D]…',
+    '[D]Hirten [F#m]warum [A7]wird ge[D]sungen?',
+    'Sag [A]mir [D]doch eures [A7]Jubels [D]Grund',
+    '[D]Welch ein [F#m]Sieg ward [A7]denn er[D]rungen, den',
+    'uns [A]die [D]Chöre [A7]machen [D]Kund',
   ],
   [ // Strophe 3
-    '[D]… [F#m]… [A7]… [D]…',
-    '…[A]… [D]… [A7]… [D]…',
-    '[D]… [F#m]… [A7]… [D]…',
-    '…[A]… [D]… [A7]… [D]…',
+    '[D]Sie ver[F#m]kunden [A7]uns mit [D]Schalle,',
+    'dass der [A]Er[D]löser [A7]nun er[D]schien',
+    '[D]Dankbar [F#m]singen [A7]sie heut [D]alle an',
+    'die[A]sem [D]Fest und [A7]grüßen [D]ihn',
   ],
 ];

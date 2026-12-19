@@ -127,8 +127,12 @@ Q:1/4=100
 K:D clef=bass
 "D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,4 F,4 | F,2 F,2 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
 w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
-"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,4 F,4 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
-w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
+w: Hir- ten wa- rum wird ge- sung- en? Sag _ mir doch eures Ju- bels Grund
+w: Sie ver- kun- den uns mit Scha- lle, dass der Er- lö- ser nun er- schien
+"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,4 F,2 F,2 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
+w: Und die Ber- ge ha- llen wi- der _ von des Him- mels Lob- ge- sang
+w: Welch ein Sieg ward denn er- rung- en, den uns die Chö- re ma- chen Kund
+w: Dank- bar sin- gen sie heut a- lle an die- sem Fest und grü- ßen ihn
 "D"A,8 "B7"B,2 A,2 G,2 F,2 | "Em"G,8 "A7"A,2 G,2 F,2 E,2 | "D"F,8 "G"G,2 F,2 E,2 D,2 | "A7"E,6 A,,2 A,,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D,4 "A"E,4 "D"F,4 "G"G,4 | "D"F,8 "A7"E,8 |
@@ -147,8 +151,12 @@ Q:1/4=100
 K:D
 "D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F4 F4 | F2 F2 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
 w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
-"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F4 F4 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
-w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
+w: Hir- ten wa- rum wird ge- sung- en? Sag _ mir doch eures Ju- bels Grund
+w: Sie ver- kun- den uns mit Scha- lle, dass der Er- lö- ser nun er- schien
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F4 F2 F2 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
+w: Und die Ber- ge ha- llen wi- der _ von des Him- mels Lob- ge- sang
+w: Welch ein Sieg ward denn er- rung- en, den uns die Chö- re ma- chen Kund
+w: Dank- bar sin- gen sie heut a- lle an die- sem Fest und grü- ßen ihn
 "D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
@@ -167,8 +175,12 @@ Q:1/4=100
 K:D
 "D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D4 D4 | F2 F2 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
 w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
-"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D4 D4 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
-w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
+w: Hir- ten wa- rum wird ge- sung- en? Sag _ mir doch eures Ju- bels Grund
+w: Sie ver- kun- den uns mit Scha- lle, dass der Er- lö- ser nun er- schien
+"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D4 D2 D2 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
+w: Und die Ber- ge ha- llen wi- der _ von des Him- mels Lob- ge- sang
+w: Welch ein Sieg ward denn er- rung- en, den uns die Chö- re ma- chen Kund
+w: Dank- bar sin- gen sie heut a- lle an die- sem Fest und grü- ßen ihn
 "D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |

@@ -10,7 +10,7 @@ const chordName = c => c.replace(/^([A-G])b/, '$1♭').replace(/^([A-G])#/, '$1�
 const DE = (window.DE_VERSES || []).filter(v => v && v.length && !v.some(l => l.includes('…')));   // a verse with … in it isn't filled in yet
 if (DE.length) {
   const s = SONGS.find(x => x.slug === 'hoert-der-engel'), gloria = s.sections.find(x => x.part === 'B');
-  s.sections = DE.flatMap((lines, i) => [{ caption: 'Strophe ' + (i + 1), part: 'A', lines }, { caption: 'Gloria', part: 'B', lines: gloria.lines }]);
+  s.sections = [...DE.map((lines, i) => ({ caption: 'Strophe ' + (i + 1), part: 'A', lines })), { caption: 'Gloria, after every Strophe', part: 'B', lines: gloria.lines }];
   s.title = 'Hört der Engel helle Lieder';
   s.credit = 'Words: Otto Abel (1954), used by permission · Music: trad. French carol “Les Anges dans nos campagnes” · Arr. Nathan Vanderpool';
   // the words under the notes come from Nathan's German score (verse 1); the verses are printed below

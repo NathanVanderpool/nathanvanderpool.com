@@ -172,6 +172,7 @@ footer { max-width: 900px; margin: 0 auto; padding: 10px 20px 40px; font-size: 1
   .part:has(.staff) .sheet { columns: 3; column-gap: 8mm; max-width: none; }
   .part:has(.staff) .ln { font-size: 9.5pt; margin-bottom: 1px; }
   /* This Little Light: four short verses, so four columns under the music */
+  #hoert-der-engel .part:has(.sheet) .staff-wrap { width: 66%; }   /* three verses under the notes need the room */
   #this-little-light .part:has(.staff) .sheet { columns: 4; column-gap: 8mm; }
   #this-little-light .part:has(.staff) .ln { font-size: 9.5pt; }
   .part:has(.sheet) .staff-wrap { width: 74%; margin: 0 auto; }
