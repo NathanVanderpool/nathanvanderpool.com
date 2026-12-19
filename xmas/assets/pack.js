@@ -13,7 +13,7 @@ if (DE.length) {
   s.sections = DE.flatMap((lines, i) => [{ caption: 'Strophe ' + (i + 1), part: 'A', lines }, { caption: 'Gloria', part: 'B', lines: gloria.lines }]);
   s.title = 'Hört der Engel helle Lieder';
   s.credit = 'Words: Otto Abel (1954), used by permission · Music: trad. French carol “Les Anges dans nos campagnes” · Arr. Nathan Vanderpool';
-  s.noStaffWords = true;   // the English words under the notes come off; the German verses are printed below
+  // the words under the notes come from Nathan's German score (verse 1); the verses are printed below
 }
 
 /* one line of words with chords: "[F]There is [Bb]love" */

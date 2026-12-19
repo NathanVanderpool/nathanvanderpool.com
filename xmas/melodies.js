@@ -125,10 +125,10 @@ M:4/4
 L:1/16
 Q:1/4=100
 K:D clef=bass
-"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,8 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
-w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
-"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,8 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
-w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
+"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,4 F,4 | F,2 F,2 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
+w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
+"D"F,4 F,4 "F#m"F,4 A,4 | "A7"A,6 G,2 "D"F,4 F,4 | F,4 "A"E,4 "D"F,4 A,4 | "A7"F,6 E,2 "D"D,8 |
+w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
 "D"A,8 "B7"B,2 A,2 G,2 F,2 | "Em"G,8 "A7"A,2 G,2 F,2 E,2 | "D"F,8 "G"G,2 F,2 E,2 D,2 | "A7"E,6 A,,2 A,,8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D,4 "A"E,4 "D"F,4 "G"G,4 | "D"F,8 "A7"E,8 |
@@ -145,10 +145,10 @@ M:4/4
 L:1/16
 Q:1/4=100
 K:D
-"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
-w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
-"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F8 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
-w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F4 F4 | F2 F2 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
+w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
+"D"F4 F4 "F#m"F4 A4 | "A7"A6 G2 "D"F4 F4 | F4 "A"E4 "D"F4 A4 | "A7"A6 G2 "D"F8 |
+w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
 "D"A8 "B7"B2 A2 G2 F2 | "Em"G8 "A7"A2 G2 F2 E2 | "D"F8 "G"G2 F2 E2 D2 | "A7"A6 G2 G4 F4 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a, _
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
@@ -165,10 +165,10 @@ M:4/4
 L:1/16
 Q:1/4=100
 K:D
-"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
-w: An- gels we have heard on high, Sweet- ly sing- ing o’er the plains,
-"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D8 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
-w: And the moun- tains in re- ply Ech- o- ing their joy- ous strains.
+"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D4 D4 | F2 F2 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
+w: Hört der En- gel he- lle Lie- der kling- en das wei- te Feld ent- lang
+"D"D4 D4 "F#m"C4 C4 | "A7"E6 C2 "D"D4 D4 | F4 "A"E4 "D"F4 F4 | "A7"F6 E2 "D"D8 |
+w: Und die Ber- ge ha- llen wi- der von des Him- mels Lob- ge- sang
 "D"F4 G4 "B7"F4 D4 | "Em"E8 "A7"B,4 C4 | "D"D4 F4 "G"D4 B,4 | "A7"D6 D2 C8 |
 w: Glo- _ _ _ _ _ _ _ _ _ _ _ ri- a,
 "D"D4 "A"E4 "D"F4 "G"G4 | "D"F8 "A7"E8 |
@@ -184,8 +184,8 @@ M:4/4
 L:1/16
 Q:1/4=100
 K:D
-"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f8 | f4 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
-"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f8 | f4 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
+"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f4 f4 | f2 f2 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
+"D"f4 f4 "F#m"f4 d4 | "A7"e6 f2 "D"f4 f4 | f4 "A"e4 "D"d4 f4 | "A7"e6 c2 "D"d8 |
 "D"z4 a2 g2 "B7"f2 z2 d4 | "Em"z4 f2 e2 "A7"d2 z2 e4 | "D"z4 f2 e2 "G"f4 g4 | "A7"e16 |
 "D"d4 "A"e4 "D"f4 "G"g4 | "D"f8 "A7"e8 |
 "D"z4 a2 g2 "B7"f2 z2 d4 | "Em"z4 f2 e2 "A7"d2 z2 e4 | "D"z4 f2 e2 "G"f4 g4 | "A7"e16 |
